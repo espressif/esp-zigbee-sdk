@@ -16,6 +16,7 @@
 
 #include "esp_log.h"
 #include "nvs_flash.h"
+#include "ezbee/diag.h"
 
 static const char *TAG = "ESP_ZB_CONSOLE_APP";
 
@@ -39,6 +40,7 @@ static bool zb_app_signal_handler(const ezb_app_signal_t *app_signal)
         const ezb_zdo_signal_device_unavailable_params_t *dev_unavail;
         const ezb_nwk_signal_permit_join_status_params_t *permit_join;
         const ezb_nwk_signal_network_status_params_t *nwk_status;
+        const ezb_secur_signal_tclk_ready_params_t *tclk_ready;
         const void *param;
     } signal_params = { .param = ezb_app_signal_get_params(app_signal) };
 
@@ -122,6 +124,16 @@ static bool zb_app_signal_handler(const ezb_app_signal_t *app_signal)
         ESP_LOGI(TAG, "Device(0x%04x:0x%016llx) is unavailable",
                  signal_params.dev_unavail->short_addr, signal_params.dev_unavail->device_addr.u64);
         break;
+#ifdef CONFIG_ZB_DEBUG_MODE
+    case EZB_SECUR_SIGNAL_TCLK_READY:
+        ESP_LOGI(TAG, "Device(0x%016llx) TCLK ready", signal_params.tclk_ready->device_addr.u64);
+        /* This is debug/diagnosis use only, don't bring it in production */
+        if (ezb_nwk_get_device_type() == EZB_NWK_DEVICE_TYPE_COORDINATOR) {
+            ESP_LOGI(TAG, "Exposed TC link key, status: %d",
+                     ezb_diag_expose_aps_device_key(&signal_params.tclk_ready->device_addr));
+        }
+        break;
+#endif
     case EZB_BDB_SIGNAL_FINDING_AND_BINDING_TARGET_FINISHED:
     case EZB_BDB_SIGNAL_FINDING_AND_BINDING_INITIATOR_FINISHED:
     case EZB_ZDO_SIGNAL_DEFAULT_START:
