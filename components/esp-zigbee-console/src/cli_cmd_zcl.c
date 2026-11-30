@@ -18,8 +18,17 @@
 
 #define DEV_CTX() (CLI_CTX().ep_list)
 
-#define cli_output_callback_info(name, info) \
-    cli_output("%s: endpoint(%d) cluster(0x%04x)\n", (name), (info)->dst_ep, (info)->cluster_id);
+static void cli_output_callback_info(const char *name, const ezb_zcl_message_info_t *info,
+                                     const ezb_zcl_cmd_hdr_t *header)
+{
+
+    cli_output("%s: endpoint(%d) cluster(0x%04x)", name, info->dst_ep, info->cluster_id);
+    if (header) {
+        cli_output(" tsn(%d)\n", header->tsn);
+    } else {
+        cli_output("\n");
+    }
+}
 
 static uint8_t zcl_get_attr_delta_str(uint8_t *delta, uint8_t attr_type, char *buf, uint8_t buf_len)
 {
@@ -99,7 +108,7 @@ static void cli_output_attribute(ezb_zcl_attribute_t *attr)
 
 static ezb_err_t zcl_set_attr_value_handler(ezb_zcl_set_attr_value_message_t *message)
 {
-    cli_output_callback_info("Set attribute value", &message->info);
+    cli_output_callback_info("Set attribute value", &message->info, NULL);
 
     cli_output_attribute(&message->in.attribute);
 
@@ -108,7 +117,7 @@ static ezb_err_t zcl_set_attr_value_handler(ezb_zcl_set_attr_value_message_t *me
 
 static ezb_err_t zcl_read_attr_rsp_handler(const ezb_zcl_cmd_read_attr_rsp_message_t *message)
 {
-    cli_output_callback_info("Read attribute response", &message->info);
+    cli_output_callback_info("Read attribute response", &message->info, message->in.header);
 
     for (ezb_zcl_read_attr_rsp_variable_t *var = message->in.variables; var != NULL; var = var->next) {
         if (var->status == EZB_ZCL_STATUS_SUCCESS) {
@@ -125,7 +134,7 @@ static ezb_err_t zcl_read_attr_rsp_handler(const ezb_zcl_cmd_read_attr_rsp_messa
 
 static ezb_err_t zcl_report_attr_handler(ezb_zcl_cmd_report_attr_message_t *message)
 {
-    cli_output_callback_info("Report attribute", &message->info);
+    cli_output_callback_info("Report attribute", &message->info, message->in.header);
 
     for (ezb_zcl_report_attr_variable_t *var = message->in.variables; var != NULL; var = var->next) {
         cli_output("- attribute(0x%04x), type(0x%x)\n", var->attr_id, var->attr_type);
@@ -137,7 +146,7 @@ static ezb_err_t zcl_report_attr_handler(ezb_zcl_cmd_report_attr_message_t *mess
 
 static ezb_err_t zcl_write_attr_rsp_handler(const ezb_zcl_cmd_write_attr_rsp_message_t *message)
 {
-    cli_output_callback_info("Write attribute response", &message->info);
+    cli_output_callback_info("Write attribute response", &message->info, message->in.header);
 
     for (ezb_zcl_write_attr_rsp_variable_t *var = message->in.variables; var != NULL; var = var->next) {
         cli_output("- attribute(0x%04x), status(0x%x)\n", var->attr_id, var->status);
@@ -148,7 +157,7 @@ static ezb_err_t zcl_write_attr_rsp_handler(const ezb_zcl_cmd_write_attr_rsp_mes
 
 static ezb_err_t zcl_report_cfg_rsp_handler(const ezb_zcl_cmd_config_report_rsp_message_t *message)
 {
-    cli_output_callback_info("Config report response", &message->info);
+    cli_output_callback_info("Config report response", &message->info, message->in.header);
 
     for (ezb_zcl_config_report_rsp_variable_t *var = message->in.variables; var != NULL; var = var->next) {
         cli_output("- attribute(0x%04x), status(0x%x)\n", var->attr_id, var->status);
@@ -161,7 +170,7 @@ static ezb_err_t zcl_read_report_cfg_rsp_handler(const ezb_zcl_cmd_read_report_c
 {
 #define ZCL_ATTR_DELTA_STR_MAX_LEN 64
     char delta_str[ZCL_ATTR_DELTA_STR_MAX_LEN] = {0};
-    cli_output_callback_info("Read report configure response", &message->info);
+    cli_output_callback_info("Read report configure response", &message->info, message->in.header);
     for (ezb_zcl_read_report_config_rsp_variable_t *var = message->in.variables; var != NULL; var = var->next) {
         cli_output("- attribute(0x%04x), status(0x%x)", var->attr_id, var->status);
         if (var->status == EZB_ZCL_STATUS_SUCCESS) {
@@ -179,7 +188,7 @@ static ezb_err_t zcl_read_report_cfg_rsp_handler(const ezb_zcl_cmd_read_report_c
 
 static ezb_err_t zcl_disc_attr_rsp_handler(const ezb_zcl_cmd_discover_attributes_rsp_message_t *message)
 {
-    cli_output_callback_info("Discover attribute response", &message->info);
+    cli_output_callback_info("Discover attribute response", &message->info, message->in.header);
 
     for (ezb_zcl_disc_attr_variable_t *var = message->in.variables; var != NULL; var = var->next) {
         cli_output("- attribute(0x%04x), type(0x%02x)\n", var->attr_id, var->attr_type);
@@ -190,7 +199,7 @@ static ezb_err_t zcl_disc_attr_rsp_handler(const ezb_zcl_cmd_discover_attributes
 
 static ezb_err_t zcl_default_rsp_handler(ezb_zcl_cmd_default_rsp_message_t *message)
 {
-    cli_output_callback_info("Default response", &message->info);
+    cli_output_callback_info("Default response", &message->info, message->in.header);
 
     cli_output("- command(0x%02x), status(0x%x)\n", message->in.rsp_to_cmd, message->in.status_code);
 
@@ -792,13 +801,13 @@ static ezb_err_t cli_zcl_attr_cmd(esp_zb_cli_cmd_t *self, int argc, char **argv)
         arg_end_t                *end;
     } argtable = {
         .peer_role         = arg_strn("r", "role", "<sc:C|S>", 0, 1, "role of the peer cluster, default: S"),
-        .attr_id           = arg_u16n("a", "attr", "<u16:AID>", 0, 1, "id of the operating attribute"),
+        .attr_id           = arg_u16n("a", "attr", "<u16:AID>", 0, 3, "id of the operating attribute"),
         .manuf_code        = arg_u16n(NULL, "manuf", "<u16:CODE>", 0, 1, "set CODE of the manufacture"),
-        .attr_type         = arg_u8n("t", "type", "<u8:TID>", 0, 1, "ZCL attribute type id"),
-        .attr_value        = arg_hexn("v", "value", "<hex:DATA>", 0, 1, "value of the attribute, raw data in HEX"),
-        .min_interval      = arg_u16n(NULL, "min", "<u16:MIN>", 0, 1, "min reporting interval in seconds, default: 0"),
-        .max_interval      = arg_u16n(NULL, "max", "<u16:MAX>", 0, 1, "max reporting interval in seconds, default: 30"),
-        .reportable_change = arg_hexn(NULL, "delta", "<hex:DATA>", 0, 1, "min change of attribute report in HEX"),
+        .attr_type         = arg_u8n("t", "type", "<u8:TID>", 0, 3, "ZCL attribute type id"),
+        .attr_value        = arg_hexn("v", "value", "<hex:DATA>", 0, 3, "value of the attribute, raw data in HEX"),
+        .min_interval      = arg_u16n(NULL, "min", "<u16:MIN>", 0, 3, "min reporting interval in seconds, default: 0"),
+        .max_interval      = arg_u16n(NULL, "max", "<u16:MAX>", 0, 3, "max reporting interval in seconds, default: 30"),
+        .reportable_change = arg_hexn(NULL, "delta", "<hex:DATA>", 0, 3, "min change of attribute report in HEX"),
         .end               = arg_end(2),
     };
     esp_zb_cli_fill_aps_argtable(&argtable.aps);
