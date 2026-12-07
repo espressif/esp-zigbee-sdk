@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the definitions and data model API of the ZCL PM2_5Measurement cluster.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_PM2_5_MEASUREMENT_DESC_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_PM2_5_MEASUREMENT_DESC_H
 
 #include <ezbee/zcl/zcl_common.h>
 #include <ezbee/zcl/zcl_desc.h>
@@ -64,6 +72,9 @@ typedef struct ezb_zcl_pm2_5_measurement_cluster_server_config_s {
 /** @brief Maximum value of MaxMeasuredValue in PM2_5Measurement cluster */
 #define EZB_ZCL_PM2_5_MEASUREMENT_MAX_MEASURED_VALUE_MAX_VALUE (1000.0f)
 
+/**
+ * @brief Cluster configuration for the PM2_5Measurement cluster.
+ */
 typedef ezb_zcl_pm2_5_measurement_cluster_server_config_t ezb_zcl_pm2_5_measurement_cluster_config_t;
 
 /**
@@ -127,3 +138,5 @@ void ezb_zcl_pm2_5_measurement_cluster_server_deinit(uint8_t ep_id);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_PM2_5_MEASUREMENT_DESC_H */

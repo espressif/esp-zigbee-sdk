@@ -1,7 +1,12 @@
 /*
- * SPDX-FileCopyrightText: 2024 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2024-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
+ */
+
+/**
+ * @file
+ * @brief This file defines error codes used in the core stack.
  */
 
 #pragma once
@@ -19,14 +24,12 @@ extern "C" {
 
 /**
  * @brief Error code representation.
- * @anchor ezb_err_t
  */
 typedef int ezb_err_t;
 
 /**
  * @brief Error code category
  *
- * @anchor ezb_err_category_t
  *
  */
 typedef enum {

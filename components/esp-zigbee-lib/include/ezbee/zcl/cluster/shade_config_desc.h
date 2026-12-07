@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the definitions and data model API of the ZCL ShadeConfig cluster.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_SHADE_CONFIG_DESC_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_SHADE_CONFIG_DESC_H
 
 #include <ezbee/zcl/zcl_common.h>
 #include <ezbee/zcl/zcl_desc.h>
@@ -89,6 +97,9 @@ typedef enum {
 /** @brief Maximum value of Mode in ShadeConfig cluster */
 #define EZB_ZCL_SHADE_CONFIG_MODE_MAX_VALUE (0xfe)
 
+/**
+ * @brief Cluster configuration for the ShadeConfig cluster.
+ */
 typedef ezb_zcl_shade_config_cluster_server_config_t ezb_zcl_shade_config_cluster_config_t;
 
 /**
@@ -150,3 +161,5 @@ void ezb_zcl_shade_config_cluster_server_deinit(uint8_t ep_id);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_SHADE_CONFIG_DESC_H */

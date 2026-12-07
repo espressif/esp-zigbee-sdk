@@ -1,12 +1,12 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
 /**
- * @file zdo_nwk_mgmt.h
- * @brief Zigbee Device Object (ZDO) Network Management API
+ * @file
+ * @brief This file includes the ZDO Network Management API.
  *
  * This header file provides APIs for network management operations in a Zigbee network.
  * Network management includes operations for monitoring and controlling the network topology
@@ -25,6 +25,9 @@
  */
 
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZDO_NWK_MGMT_H
+#define ESP_ZIGBEE_ZDO_NWK_MGMT_H
 
 #include <ezbee/zdo/zdo_type.h>
 
@@ -413,3 +416,5 @@ ezb_err_t ezb_zdo_nwk_mgmt_bind_req(const ezb_zdo_nwk_mgmt_bind_req_t *req);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZDO_NWK_MGMT_H */

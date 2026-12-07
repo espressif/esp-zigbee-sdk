@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the definitions and data model API of the ZCL Scenes cluster.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_SCENES_DESC_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_SCENES_DESC_H
 
 #include <ezbee/zcl/zcl_common.h>
 #include <ezbee/zcl/zcl_desc.h>
@@ -108,6 +116,9 @@ typedef enum {
     EZB_ZCL_CMD_SCENES_COPY_SCENE_RESPONSE_ID           = 0x42U, /*!< CopySceneResponse command. */
 } ezb_zcl_scenes_client_cmd_id_t;
 
+/**
+ * @brief Cluster configuration for the Scenes cluster.
+ */
 typedef ezb_zcl_scenes_cluster_server_config_t ezb_zcl_scenes_cluster_config_t;
 
 /**
@@ -169,3 +180,5 @@ void ezb_zcl_scenes_cluster_server_deinit(uint8_t ep_id);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_SCENES_DESC_H */

@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Thermostat cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_THERMOSTAT_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_THERMOSTAT_H
 
 #include <ezbee/zcl/cluster/thermostat_desc.h>
 
@@ -24,7 +32,6 @@ extern "C" {
 
 /**
  * @brief Enumeration for setpoint mode of ZCL Thermostat cluster.
- * @anchor ezb_zcl_thermostat_setpoint_mode_t
  */
 typedef enum {
     EZB_ZCL_THERMOSTAT_SETPOINT_MODE_HEAT, /*!< Heat mode */
@@ -34,7 +41,6 @@ typedef enum {
 
 /**
  * @brief Mode for the SetWeeklySchedule command.
- * @anchor ezb_zcl_thermostat_set_weekly_schedule_mode_t
  */
 typedef enum {
     EZB_ZCL_THERMOSTAT_SET_WEEKLY_SCHEDULE_MODE_HEAT_SETPOINT = 1 << 0, /*!< Heat setpoint mode for sequence */
@@ -224,3 +230,5 @@ const ezb_zcl_thermostat_weekly_schedule_entry_t *ezb_zcl_thermostat_get_weekly_
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_THERMOSTAT_H */

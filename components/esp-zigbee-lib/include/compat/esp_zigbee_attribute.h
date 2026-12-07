@@ -27,7 +27,6 @@ extern "C" {
 #define esp_zb_ias_wd_cluster_add_attr(attr_list, attr_id, value_p) ESP_ERR_NOT_SUPPORTED
 #define esp_zb_ota_cluster_add_attr(attr_list, attr_id, value_p) ESP_ERR_NOT_SUPPORTED
 #define esp_zb_electrical_meas_cluster_add_attr(attr_list, attr_id, value_p) ESP_ERR_NOT_SUPPORTED
-#define esp_zb_diagnostics_cluster_add_attr(attr_list, attr_id, value_p) ESP_ERR_NOT_SUPPORTED
 #define esp_zb_drlc_cluster_add_attr(attr_list, attr_id, value_p) ESP_ERR_NOT_SUPPORTED
 
 /**
@@ -599,6 +598,20 @@ esp_err_t esp_zb_multistate_output_cluster_add_attr(esp_zb_attribute_list_t *att
  *
  */
 esp_err_t esp_zb_multistate_value_cluster_add_attr(esp_zb_attribute_list_t *attr_list, uint16_t attr_id, void *value_p);
+
+/**
+ * @brief Add an attribute in diagnostics cluster.
+ *
+ * @param[in] attr_list A pointer to attribute list @ref esp_zb_attribute_list_s
+ * @param[in] attr_id  An attribute id to be added
+ * @param[in] value_p A pointer to attribute value wants to add
+ *
+ * @return
+ *      - ESP_OK on success
+ *      - ESP_ERR_INVALID_ARG if attribute is existed or unsupported
+ *
+ */
+esp_err_t esp_zb_diagnostics_cluster_add_attr(esp_zb_attribute_list_t *attr_list, uint16_t attr_id, void *value_p);
 
 /**
  * @brief Add an attribute in meter identification cluster.

@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL IAS Zone cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_IAS_ZONE_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_IAS_ZONE_H
 
 #include <ezbee/zcl/cluster/ias_zone_desc.h>
 
@@ -191,3 +199,5 @@ ezb_err_t ezb_zcl_ias_zone_initiate_normal_operation_mode_cmd_req(
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_IAS_ZONE_H */

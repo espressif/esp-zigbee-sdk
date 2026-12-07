@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL IAS Warning Device cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_IAS_WD_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_IAS_WD_H
 
 #include <ezbee/zcl/cluster/ias_wd_desc.h>
 
@@ -165,3 +173,5 @@ ezb_err_t ezb_zcl_ias_wd_squawk_cmd_req(const ezb_zcl_ias_wd_squawk_cmd_t *cmd_r
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_IAS_WD_H */

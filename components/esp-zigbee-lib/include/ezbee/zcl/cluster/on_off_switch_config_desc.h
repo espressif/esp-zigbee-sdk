@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the definitions and data model API of the ZCL OnOffSwitchConfig cluster.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_ON_OFF_SWITCH_CONFIG_DESC_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_ON_OFF_SWITCH_CONFIG_DESC_H
 
 #include <ezbee/zcl/zcl_common.h>
 #include <ezbee/zcl/zcl_desc.h>
@@ -57,6 +65,9 @@ typedef enum {
 /** @brief Default value of SwitchActions in OnOffSwitchConfig cluster */
 #define EZB_ZCL_ON_OFF_SWITCH_CONFIG_SWITCH_ACTIONS_DEFAULT_VALUE (0x00)
 
+/**
+ * @brief Cluster configuration for the OnOffSwitchConfig cluster.
+ */
 typedef ezb_zcl_on_off_switch_config_cluster_server_config_t ezb_zcl_on_off_switch_config_cluster_config_t;
 
 /**
@@ -120,3 +131,5 @@ void ezb_zcl_on_off_switch_config_cluster_server_deinit(uint8_t ep_id);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_ON_OFF_SWITCH_CONFIG_DESC_H */

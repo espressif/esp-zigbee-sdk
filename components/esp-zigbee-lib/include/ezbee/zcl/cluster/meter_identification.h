@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Meter Identification cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_METER_IDENTIFICATION_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_METER_IDENTIFICATION_H
 
 #include <ezbee/zcl/cluster/meter_identification_desc.h>
 
@@ -48,3 +56,5 @@ typedef enum {
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_METER_IDENTIFICATION_H */

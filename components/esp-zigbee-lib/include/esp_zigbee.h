@@ -1,7 +1,12 @@
 /*
- * SPDX-FileCopyrightText: 2024 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2024-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
+ */
+
+/**
+ * @file
+ * @brief This file includes the API of Espressif Zigbee stack.
  */
 
 #pragma once
@@ -105,7 +110,6 @@ typedef struct esp_zigbee_config_s {
 
 /**
  * @brief Initialize ESP-Zigbee stack.
- * @anchor esp_zigbee_init
  *
  * @param[in] config The Zigbee configuration, @ref esp_zigbee_config_s.
  *
@@ -116,7 +120,6 @@ esp_err_t esp_zigbee_init(const esp_zigbee_config_t *config);
 
 /**
  * @brief Deinitialize ESP-Zigbee stack.
- * @anchor esp_zigbee_deinit
  *
  * @return ESP_OK on success, error code otherwise.
  *
@@ -125,7 +128,6 @@ esp_err_t esp_zigbee_deinit(void);
 
 /**
  * @brief Start Zigbee function.
- * @anchor esp_zigbee_start
  *
  * @param[in] autostart
  *                - True:    autostart mode
@@ -153,7 +155,6 @@ esp_err_t esp_zigbee_start(bool autostart);
 
 /**
  * @brief Get the stack is started or not.
- * @anchor esp_zigbee_is_started
  *
  * @return true if the stack has been started, false otherwise.
  *
@@ -162,7 +163,6 @@ bool esp_zigbee_is_started(void);
 
 /**
  * @brief Stop the Zigbee function.
- * @anchor esp_zigbee_stop
  *
  * @note This function will exit the mainloop of ESP-Zigbee.
  *
@@ -173,7 +173,6 @@ esp_err_t esp_zigbee_stop(void);
 
 /**
  * @brief Launch the mainloop of ESP-Zigbee.
- * @anchor esp_zigbee_launch_mainloop
  *
  * @note The @ref esp_zigbee_stop API can be used to exit the mainloop.
  *

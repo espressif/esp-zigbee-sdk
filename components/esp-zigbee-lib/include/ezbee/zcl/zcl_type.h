@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file defines the ZCL common types.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_TYPE_H
+#define ESP_ZIGBEE_ZCL_TYPE_H
 
 #include <stdint.h>
 
@@ -66,8 +74,14 @@ extern "C" {
 
 /** @} */
 
+/** @brief The minimum ID for the global Attributes. */
+#define EZB_ZCL_ATTR_GLOBAL_MIN_ID 0xF000U
+
 /** @brief Attribute ID for the global ClusterRevision attribute. */
 #define EZB_ZCL_ATTR_GLOBAL_CLUSTER_REVISION_ID 0xFFFDU
+
+/** @brief Attribute ID for the global AttributeReportingStatus attribute. */
+#define EZB_ZCL_ATTR_GLOBAL_ATTRIBUTE_REPORTING_STATUS_ID 0xFFFEU
 
 /**
  * @brief Enumeration for AttributeReportingStatus
@@ -77,9 +91,6 @@ typedef enum ezb_zcl_attribute_reporting_status_e
     EZB_ZCL_AR_STATUS_PENDING  = 0x00U,  /*!< Pending. */
     EZB_ZCL_AR_STATUS_COMPLETE = 0x01U   /*!< Attribute reporting complete. */
 } ezb_zcl_attribute_reporting_status_t;
-
-/** @brief Attribute ID for the global AttributeReportingStatus attribute. */
-#define EZB_ZCL_ATTR_GLOBAL_ATTRIBUTE_REPORTING_STATUS_ID 0xFFFEU
 
 /**
  * @brief Union for ZCL attribute variable.
@@ -204,7 +215,6 @@ typedef int64_t ezb_zcl_int56_t;                /*!< 56-bit signed integer. */
 
 /**
  * @brief ZCL status codes.
- * @anchor ezb_zcl_status_e
  *
  * These status codes are returned by ZCL operations to indicate success or
  * various error conditions. They follow the Zigbee Cluster Library specification.
@@ -240,7 +250,6 @@ enum ezb_zcl_status_e {
 
 /**
  * @brief Represents the status of ZCL command, see values of @ref ezb_zcl_status_e
- * @anchor ezb_zcl_status_t
  */
 typedef uint8_t ezb_zcl_status_t;
 
@@ -275,14 +284,15 @@ enum ezb_zcl_general_cmd_e {
     EZB_ZCL_CMD_DISCOVER_ATTRIBUTES_EXTENDED          = 0x15U, /*!< Command to discover extended attribute information. */
     EZB_ZCL_CMD_DISCOVER_ATTRIBUTES_EXTENDED_RESPONSE = 0x16U, /*!< Response to a discover attributes extended command. */
 };
+
+/** @brief Represents the command identifier of ZCL command. */
 typedef uint8_t ezb_zcl_cmd_id_t;
 
-/** @brief Attribute identifier. */
+/** @brief Represents the attribute identifier of ZCL attribute. */
 typedef uint16_t ezb_zcl_attr_id_t;
 
 /**
  * @brief Enumeration of ZCL attribute data types.
- * @anchor ezb_zcl_attr_type_e
  *
  * These types define the data format for ZCL attributes. The types follow the
  * Zigbee Cluster Library specification and include primitive types, strings,
@@ -352,13 +362,11 @@ enum ezb_zcl_attr_type_e {
 
 /**
  * @brief Represents the data type of ZCL attribute, see values of @ref ezb_zcl_attr_type_e
- * @anchor ezb_zcl_attr_type_t
  */
 typedef uint8_t ezb_zcl_attr_type_t;
 
 /**
  * @brief Enumeration the bitmask of ZCL attribute access control.
- * @anchor ezb_zcl_attr_access_e
  */
 enum ezb_zcl_attr_access_e {
     EZB_ZCL_ATTR_ACCESS_READ      = 0x01U, /*!< Attribute is readable. */
@@ -372,7 +380,6 @@ enum ezb_zcl_attr_access_e {
 
 /**
  * @brief Represents the access control flags of ZCL attribute, see values of @ref ezb_zcl_attr_access_e
- * @anchor ezb_zcl_attr_access_t
  */
 typedef uint8_t ezb_zcl_attr_access_t;
 
@@ -454,7 +461,6 @@ enum ezb_zcl_cluster_id_e {
 
 /**
  * @brief Represents the cluster identifier of ZCL cluster
- * @anchor ezb_zcl_cluster_id_t
  */
 typedef uint16_t ezb_zcl_cluster_id_t;
 
@@ -467,3 +473,5 @@ typedef uint16_t ezb_zcl_cluster_id_t;
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_TYPE_H */

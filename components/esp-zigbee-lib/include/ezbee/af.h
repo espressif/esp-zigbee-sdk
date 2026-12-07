@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file defines the Zigbee Application Framework API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_AF_H
+#define ESP_ZIGBEE_AF_H
 
 #include <ezbee/core_types.h>
 
@@ -20,7 +28,6 @@ extern "C" {
 
 /**
  * @brief Enumeration of Zigbee application profile IDs.
- * @anchor ezb_af_profile_id_e
  */
 enum ezb_af_profile_id_e {
     EZB_AF_ZDP_PROFILE_ID = 0x0000U, /*!< ZDO profile ID */
@@ -28,19 +35,18 @@ enum ezb_af_profile_id_e {
     EZB_AF_SE_PROFILE_ID  = 0x0109U, /*!< SE profile ID */
     EZB_AF_TL_PROFILE_ID  = 0xC05EU, /*!< Touchlink profile ID */
     EZB_AF_GP_PROFILE_ID  = 0xA1E0U, /*!< GreenPower profile ID */
-    EZB_AF_TP2_PROFILE_ID      = 0x7F01U, /*!< Test Profile #2 profile ID */
+    EZB_AF_TP1_PROFILE_ID = 0x0103U, /*!< Test Profile #1 profile ID */
+    EZB_AF_TP2_PROFILE_ID = 0x7F01U, /*!< Test Profile #2 profile ID */
     EZB_AF_WILDCARD_PROFILE_ID = 0xFFFFU, /*!< Wildcard profile ID */
 };
 
 /**
  * @brief Represents the application profile ID. See @ref ezb_af_profile_id_e.
- * @anchor ezb_af_profile_id_t
  */
 typedef uint16_t ezb_af_profile_id_t;
 
 /**
  * @brief Values of the current power mode of the node power descriptor
- * @anchor ezb_af_node_power_mode_t
  */
 typedef enum {
     EZB_AF_NODE_POWER_MODE_SYNC_ON_WHEN_IDLE = 0U,    /*!< Receiver synchronized with the receiver on when idle subfield of the
@@ -53,7 +59,6 @@ typedef enum {
 
 /**
  * @brief Values of the power sources of the node power descriptor
- * @anchor ezb_af_node_power_source_t
  */
 typedef enum {
     EZB_AF_NODE_POWER_SOURCE_CONSTANT_POWER       = 1U, /*!< Constant (mains) power */
@@ -63,7 +68,6 @@ typedef enum {
 
 /**
  * @brief Values of the current power source level of the node power descriptor
- * @anchor ezb_af_node_power_source_level_t
  */
 typedef enum {
     EZB_AF_NODE_POWER_SOURCE_LEVEL_CRITICAL    = 0U,  /*!< Charge Level: Critical */
@@ -86,7 +90,6 @@ enum ezb_af_server_mask_s {
 
 /**
  * @brief Server mask of Application Framework
- * @anchor ezb_af_server_mask_t
  */
 typedef uint16_t ezb_af_server_mask_t;
 
@@ -105,7 +108,6 @@ union ezb_af_node_power_desc_u {
 
 /**
  * @brief Represents the node power descriptor. See @ref ezb_af_node_power_desc_u.
- * @anchor ezb_af_node_power_desc_t
  */
 typedef union ezb_af_node_power_desc_u ezb_af_node_power_desc_t;
 
@@ -142,7 +144,6 @@ typedef struct ezb_af_node_desc_s {
 
 /**
  * @brief Zigbee endpoint descriptor.
- * @anchor ezb_af_ep_desc_t
  */
 typedef void *ezb_af_ep_desc_t;
 
@@ -153,7 +154,6 @@ typedef void *ezb_af_ep_desc_t;
 
 /**
  * @brief Zigbee device descriptor.
- * @anchor ezb_af_device_desc_t
  */
 typedef void *ezb_af_device_desc_t;
 
@@ -221,7 +221,6 @@ typedef struct ezb_af_user_cnf_s {
 
 /**
  * @brief A callback type for Zigbee AF user data confirmation.
- * @anchor ezb_af_user_cnf_callback_t
  */
 typedef void (*ezb_af_user_cnf_callback_t)(ezb_af_user_cnf_t *cnf, void *user_ctx);
 
@@ -535,3 +534,5 @@ ezb_err_t ezb_af_endpoint_reset(uint8_t ep_id, ezb_af_endpoint_get_default_attr_
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_AF_H */

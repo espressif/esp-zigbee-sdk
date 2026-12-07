@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file defines the ZCL general command API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_GENERAL_CMD_H
+#define ESP_ZIGBEE_ZCL_GENERAL_CMD_H
 
 #include <ezbee/zcl/zcl_common.h>
 
@@ -552,3 +560,5 @@ ezb_err_t ezb_zcl_default_rsp_cmd_req(const ezb_zcl_default_rsp_cmd_t *cmd_req);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_GENERAL_CMD_H */

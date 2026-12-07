@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Poll Control cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_POLL_CONTROL_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_POLL_CONTROL_H
 
 #include <ezbee/zcl/cluster/poll_control_desc.h>
 
@@ -106,3 +114,5 @@ ezb_err_t ezb_zcl_poll_control_set_short_poll_interval_cmd_req(
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_POLL_CONTROL_H */

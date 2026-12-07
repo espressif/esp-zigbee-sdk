@@ -4,13 +4,20 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Power Configuration cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_POWER_CONFIG_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_POWER_CONFIG_H
 
 #include <ezbee/zcl/cluster/power_config_desc.h>
 
 /**
  * @brief Enumeration alarm codes for ZCL PowerConfig Mains.
- * @anchor ezb_zcl_power_config_mains_alarm_code_t
  */
 typedef enum {
     EZB_ZCL_POWER_CONFIG_MAINS_ALARM_CODE_MAINS_VOLTAGE_TOO_LOW  = 00U, /*!< MainsVoltageTooLow */
@@ -19,7 +26,6 @@ typedef enum {
 
 /**
  * @brief Enumeration value for ZCL PowerConfig Battery Source.
- * @anchor ezb_zcl_power_config_battery_source_t
  */
 typedef enum {
     EZB_ZCL_POWER_CONFIG_BATTERY_SOURCE1 = 1U, /*!< Battery source1 */
@@ -29,7 +35,6 @@ typedef enum {
 
 /**
  * @brief Enumeration alarm mask for ZCL PowerConfig Battery.
- * @anchor ezb_zcl_power_config_battery_alarm_mask_t
  */
 typedef enum {
     EZB_ZCL_POWER_CONFIG_BATTERY_ALARM_MASK_TOO_LOW = 1U, /*!< Battery too low */
@@ -40,7 +45,6 @@ typedef enum {
 
 /**
  * @brief Enumeration threshold for ZCL PowerConfig Battery Alarm.
- * @anchor ezb_zcl_power_config_battery_alarm_threshold_t
  */
 typedef enum {
     EZB_ZCL_POWER_CONFIG_BATTERY_ALARM_THRESHOLD_MIN = 0U, /*!< Battery alarm min threshold */
@@ -72,3 +76,5 @@ typedef enum {
  */
 #define EZB_ZCL_POWER_CONFIG_BATTERY_ALARM_STATE(source, threshold) \
     (((source) << EZB_ZCL_POWER_CONFIG_BATTERY_ALARM_SOURCE_SHIFT(source)) + threshold)
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_POWER_CONFIG_H */

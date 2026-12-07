@@ -4,7 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-/* NOTE: The APIs in this file are mainly for certification and tests.
+/**
+ * @file
+ * @brief This file defines the utilities for testing and certification.
+ *
+ * @note The APIs in this file are mainly for certification and tests.
  *       They are not stable and might change in the future.
  */
 

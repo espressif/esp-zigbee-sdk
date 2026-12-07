@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Door Lock cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_DOOR_LOCK_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_DOOR_LOCK_H
 
 #include <ezbee/zcl/cluster/door_lock_desc.h>
 
@@ -22,7 +30,6 @@ extern "C" {
 
 /**
  * @brief Values of the User Status field of the DoorLock cluster.
- * @anchor ezb_zcl_door_lock_user_status_t
  */
 typedef enum {
     EZB_ZCL_DOOR_LOCK_USER_STATUS_AVAILABLE         = 0x00U, /*!< Available (the user ID is not used). */
@@ -33,7 +40,6 @@ typedef enum {
 
 /**
  * @brief Values of the User Type field of the DoorLock cluster.
- * @anchor ezb_zcl_door_lock_user_type_t
  */
 typedef enum {
     EZB_ZCL_DOOR_LOCK_USER_TYPE_UNRESTRICTED       = 0x00U, /*!< Unrestricted user. */
@@ -46,7 +52,6 @@ typedef enum {
 
 /**
  * @brief Values of the Status field of the SetPINCode / ClearPINCode / SetUserStatus responses.
- * @anchor ezb_zcl_door_lock_cmd_status_t
  */
 typedef enum {
     EZB_ZCL_DOOR_LOCK_CMD_STATUS_SUCCESS        = 0x00U, /*!< Success. */
@@ -57,7 +62,6 @@ typedef enum {
 
 /**
  * @brief Values of the Operation Event Source field of the OperationEventNotification command.
- * @anchor ezb_zcl_door_lock_operation_event_source_t
  */
 typedef enum {
     EZB_ZCL_DOOR_LOCK_OPERATION_EVENT_SOURCE_KEYPAD        = 0x00U, /*!< Keypad. */
@@ -72,7 +76,6 @@ typedef enum {
  *
  * @note The codes share one value mapping for all the event sources, but each code is only applicable to some of them.
  *       The value is NOT the bit position in the corresponding *OperationEventMask attribute.
- * @anchor ezb_zcl_door_lock_operation_event_code_t
  */
 typedef enum {
     EZB_ZCL_DOOR_LOCK_OPERATION_EVENT_CODE_UNKNOWN_OR_MS              = 0x00U, /*!< Unknown or manufacturer specific.
@@ -279,13 +282,11 @@ typedef struct ezb_zcl_door_lock_get_pin_code_cmd_s {
 
 /**
  * @brief Structure for the ZCL DoorLock ClearPINCode command request.
- * @anchor ezb_zcl_door_lock_clear_pin_code_cmd_t
  */
 typedef ezb_zcl_door_lock_get_pin_code_cmd_t ezb_zcl_door_lock_clear_pin_code_cmd_t;
 
 /**
  * @brief Structure for the ZCL DoorLock GetUserStatus command request.
- * @anchor ezb_zcl_door_lock_get_user_status_cmd_t
  */
 typedef ezb_zcl_door_lock_get_pin_code_cmd_t ezb_zcl_door_lock_get_user_status_cmd_t;
 
@@ -378,7 +379,6 @@ typedef struct ezb_zcl_door_lock_lock_door_cmd_s {
 
 /**
  * @brief Structure for the ZCL DoorLock UnlockDoor command request.
- * @anchor ezb_zcl_door_lock_unlock_door_cmd_t
  */
 typedef ezb_zcl_door_lock_lock_door_cmd_t ezb_zcl_door_lock_unlock_door_cmd_t;
 
@@ -398,7 +398,6 @@ typedef struct ezb_zcl_door_lock_lock_door_message_s {
 
 /**
  * @brief Message for the ZCL DoorLock UnlockDoor.
- * @anchor ezb_zcl_door_lock_unlock_door_message_t
  */
 typedef ezb_zcl_door_lock_lock_door_message_t ezb_zcl_door_lock_unlock_door_message_t;
 
@@ -419,7 +418,6 @@ typedef struct ezb_zcl_door_lock_lock_door_rsp_message_s {
 
 /**
  * @brief Message for the ZCL DoorLock UnlockDoor response.
- * @anchor ezb_zcl_door_lock_unlock_door_rsp_message_t
  */
 typedef ezb_zcl_door_lock_lock_door_rsp_message_t ezb_zcl_door_lock_unlock_door_rsp_message_t;
 
@@ -504,3 +502,5 @@ ezb_err_t ezb_zcl_door_lock_operation_event_notif_cmd_req(const ezb_zcl_door_loc
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_DOOR_LOCK_H */

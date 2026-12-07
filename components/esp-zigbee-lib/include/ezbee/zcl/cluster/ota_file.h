@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file defines the Zigbee over-the-air upgrade file format and header types.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_OTA_FILE_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_OTA_FILE_H
 
 #include <ezbee/core_types.h>
 
@@ -205,7 +213,6 @@ typedef struct ezb_zcl_ota_file_header_optional_s {
 
 /**
  * @brief Type of the user defined handle for the OTA upgrade file.
- * @anchor ezb_zcl_ota_file_user_handle_t
  */
 typedef union {
     intptr_t fd; /*!< File descriptor. */
@@ -214,7 +221,6 @@ typedef union {
 
 /**
  * @brief Handle of the OTA upgrade file.
- * @anchor ezb_zcl_ota_file_handle_t
  */
 typedef void *ezb_zcl_ota_file_handle_t;
 
@@ -225,7 +231,6 @@ typedef void *ezb_zcl_ota_file_handle_t;
 
 /**
  * @brief Callback for reading OTA image data from an OTA file.
- * @anchor ezb_zcl_ota_file_read_t
  *
  * @param[in]  user_handle User handle for the OTA file, @ref ezb_zcl_ota_file_user_handle_t.
  * @param[in]  offset      Offset from which to read the OTA image data.
@@ -241,7 +246,6 @@ typedef uint8_t (*ezb_zcl_ota_file_read_cb_t)(ezb_zcl_ota_file_user_handle_t use
 
 /**
  * @brief OTA upgrade file.
- * @anchor ezb_zcl_ota_file_t
  */
 typedef struct {
     ezb_zcl_ota_file_user_handle_t user_handle; /*!< User handle to the OTA file. */
@@ -251,3 +255,5 @@ typedef struct {
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_OTA_FILE_H */

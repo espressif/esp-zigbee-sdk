@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file defines the ZDO common types.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZDO_TYPE_H
+#define ESP_ZIGBEE_ZDO_TYPE_H
 
 #include <ezbee/core_types.h>
 
@@ -14,7 +22,6 @@ extern "C" {
 
 /**
  * @brief Enumeration for ZDP status
- * @anchor ezb_zdp_status_e
  */
 enum ezb_zdp_status_e {
     EZB_ZDP_STATUS_SUCCESS          = 0x00U, /*!< The requested operation or transmission was completed successfully. */
@@ -47,13 +54,11 @@ enum ezb_zdp_status_e {
 
 /**
  * @brief Represents the ZDP status code, see @ref ezb_zdp_status_e
- * @anchor ezb_zdp_status_t
  */
 typedef uint8_t ezb_zdp_status_t;
 
 /**
  * @brief ZDO Request Command IDs
- * @anchor ezb_zdo_req_cmd_id_e
  */
 enum ezb_zdo_req_cmd_id_e {
     // Device and Service Discovery Client Services Command IDs
@@ -81,13 +86,11 @@ enum ezb_zdo_req_cmd_id_e {
 
 /**
  * @brief Represents the ZDO request command ID, see @ref ezb_zdo_req_cmd_id_e
- * @anchor ezb_zdo_req_cmd_id_t
  */
 typedef uint16_t ezb_zdo_req_cmd_id_t;
 
 /**
  * @brief Device and Service Discovery Server Service Response Command IDs
- * @anchor ezb_zdo_rsp_cmd_id_e
  */
 enum ezb_zdo_rsp_cmd_id_e {
     // Device and Service Discovery Server Service Response Command IDs
@@ -120,10 +123,11 @@ enum ezb_zdo_rsp_cmd_id_e {
 
 /**
  * @brief Represents the ZDO response command ID, see @ref ezb_zdo_rsp_cmd_id_e
- * @anchor ezb_zdo_rsp_cmd_id_t
  */
 typedef uint16_t ezb_zdo_rsp_cmd_id_t;
 
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZDO_TYPE_H */

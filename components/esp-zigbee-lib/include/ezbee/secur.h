@@ -4,6 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file defines the security management API.
+ */
+
 #pragma once
 
 #ifndef ESP_ZIGBEE_SECUR_H
@@ -17,7 +22,6 @@ extern "C" {
 
 /**
  * @brief Enum of the Zigbee Security Level
- * @anchor ezb_secur_seclevel_e
  */
 enum ezb_secur_seclevel_e {
     EZB_SECUR_SECLEVEL_NONE       = 0x00, /*!< No security */
@@ -38,7 +42,6 @@ typedef uint8_t ezb_secur_seclevel_t;
 
 /**
  * @brief Enum of the Zigbee install code type
- * @anchor ezb_secur_ic_type_e
  * @note The format of the install code compliant with BDB specification, which is
  *       48/64/96/128 bits number + 16 bits CRC (CCITT-16: x^16 + x^12 + x^5 + 1).
  */
@@ -53,7 +56,6 @@ enum ezb_secur_ic_type_e {
 
 /**
  * @brief Enum of the Zigbee key negotiation method
- * @anchor ezb_secur_kn_method_e
  */
 enum ezb_secur_kn_method_e {
     EZB_SECUR_KN_METHOD_STATIC_REQUEST_KEY,        /*!< Static request key */
@@ -68,7 +70,6 @@ typedef uint8_t ezb_secur_kn_method_t;
 
 /**
  * @brief Enum of the Zigbee key negotiation secret (PSK)
- * @anchor ezb_secur_kn_secret_e
  */
 enum ezb_secur_kn_secret_e {
     EZB_SECUR_KN_SECRET_SYMM_AUTH_TOKEN,    /*!< Symmetric authentication token */
@@ -223,6 +224,8 @@ ezb_err_t ezb_secur_set_network_key(const uint8_t *key);
 
 /**
  * @brief Get the current network key of the ZigBee network.
+ *
+ * @param[out] key The pointer to the buffer to be populated with the network key.
  *
  * @return - EZB_ERR_NONE: on success; failed otherwise.
  */

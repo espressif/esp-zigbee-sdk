@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the definitions and data model API of the ZCL ElectricalMeasurement cluster.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_ELECTRICAL_MEASUREMENT_DESC_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_ELECTRICAL_MEASUREMENT_DESC_H
 
 #include <ezbee/zcl/zcl_common.h>
 #include <ezbee/zcl/zcl_desc.h>
@@ -981,6 +989,9 @@ typedef enum {
     EZB_ZCL_CMD_ELECTRICAL_MEASUREMENT_GET_MEASUREMENT_PROFILE_ID = 0x01U, /*!< GetMeasurementProfile command. */
 } ezb_zcl_electrical_measurement_client_cmd_id_t;
 
+/**
+ * @brief Cluster configuration for the ElectricalMeasurement cluster.
+ */
 typedef ezb_zcl_electrical_measurement_cluster_server_config_t ezb_zcl_electrical_measurement_cluster_config_t;
 
 /**
@@ -1044,3 +1055,5 @@ void ezb_zcl_electrical_measurement_cluster_server_deinit(uint8_t ep_id);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_ELECTRICAL_MEASUREMENT_DESC_H */

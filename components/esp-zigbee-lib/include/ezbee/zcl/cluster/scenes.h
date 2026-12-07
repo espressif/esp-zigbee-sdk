@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Scenes cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_SCENES_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_SCENES_H
 
 #include <ezbee/zcl/cluster/scenes_desc.h>
 
@@ -305,3 +313,5 @@ ezb_err_t ezb_zcl_scenes_table_store(uint8_t                           ep_id,
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_SCENES_H */

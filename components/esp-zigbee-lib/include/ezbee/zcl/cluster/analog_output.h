@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Analog Output cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_ANALOG_OUTPUT_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_ANALOG_OUTPUT_H
 
 #include <ezbee/zcl/cluster/analog_output_desc.h>
 
@@ -157,3 +165,5 @@ typedef enum {
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_ANALOG_OUTPUT_H */

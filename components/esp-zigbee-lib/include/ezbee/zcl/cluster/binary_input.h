@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Binary Input cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_BINARY_INPUT_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_BINARY_INPUT_H
 
 #include <ezbee/zcl/cluster/binary_input_desc.h>
 
@@ -40,8 +48,11 @@ extern "C" {
 #define EZB_ZCL_BI_SET_APP_TYPE_WITH_ID(_type, _id) \
     (((EZB_ZCL_BI_GROUP_ID & 0xFF) << 24) | (((_type) & 0xFF) << 16) | ((_id) & 0xFFFF))
 
+/**
+ * @brief Application type values for 'Application Domain HVAC' type of Binary Input cluster
+ */
 typedef enum {
-    /*! 2 Pipe Pump Status BI */
+    /** 2 Pipe Pump Status BI */
     EZB_ZCL_BI_DOMAIN_HVAC_2_PIPE_PUMP_STATUS =
         EZB_ZCL_BI_SET_APP_TYPE_WITH_ID(EZB_ZCL_BINARY_INPUT_APPLICATION_TYPE_APP_DOMAIN_HVAC, 0x0000),
     EZB_ZCL_BI_DOMAIN_HVAC_AIR_PROVING_SWITCH,                             /*!< Air Proving Switch BI */
@@ -209,8 +220,11 @@ typedef enum {
         EZB_ZCL_BI_SET_APP_TYPE_WITH_ID(EZB_ZCL_BINARY_INPUT_APPLICATION_TYPE_APP_DOMAIN_HVAC, 0xFFFF) /*!< Other */
 } ezb_zb_zcl_bi_domain_hvac_t;
 
+/**
+ * @brief Application type values for 'Application Domain Security' type of Binary Input cluster
+ */
 typedef enum {
-    /*! Glass Breakage Detection */
+    /** Glass Breakage Detection */
     EZB_ZCL_BI_DOMAIN_SECURITY_GLASS_BREAKAGE_DETECTION_0 =
         EZB_ZCL_BI_SET_APP_TYPE_WITH_ID(EZB_ZCL_BINARY_INPUT_APPLICATION_TYPE_APP_DOMAIN_SECURITY, 0x0000),
     EZB_ZCL_BI_DOMAIN_SECURITY_INTRUSION_DETECTION,        /*!< Intrusion Detection */
@@ -229,3 +243,5 @@ typedef enum {
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_BINARY_INPUT_H */

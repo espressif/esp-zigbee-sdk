@@ -1,7 +1,12 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
+ */
+
+/**
+ * @file
+ * @brief This file defines the Zigbee Base Device Behavior commissioning API.
  */
 
 #pragma once
@@ -40,6 +45,9 @@ typedef enum ezb_bdb_comm_capability_e {
     EZB_BDB_MODE_TOUCHLINK_TARGET    = 0x20,    /*!< BDB touchlink target mode */
 } ezb_bdb_comm_mode_t;
 
+/**
+ * @brief Represent the Base Device Behavior (BDB) commissioning mode mask.
+ */
 typedef uint8_t ezb_bdb_comm_mode_mask_t;
 
 /**
@@ -66,6 +74,9 @@ enum ezb_bdb_comm_status_e {
     EZB_BDB_STATUS_DEV_ANNCE_SEND_FAILURE       /*!< A device announce sending has been failed (e.g. device announce haven't acked by parent router). */
 };
 
+/**
+ * @brief Represent the Base Device Behavior (BDB) commissioning status.
+ */
 typedef uint8_t ezb_bdb_comm_status_t;
 
 /**
@@ -109,7 +120,6 @@ uint32_t ezb_bdb_get_secondary_channel_set(void);
 
 /**
  * @brief Set the scan duration time
- * @anchor ezb_bdb_set_scan_duration
  *
  * @param[in] duration  The scan duration time is in beacon intervals, defined as ((1 << duration) + 1) * 15.36 ms
  */

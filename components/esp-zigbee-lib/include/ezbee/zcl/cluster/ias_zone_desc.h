@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the definitions and data model API of the ZCL IasZone cluster.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_IAS_ZONE_DESC_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_IAS_ZONE_DESC_H
 
 #include <ezbee/zcl/zcl_common.h>
 #include <ezbee/zcl/zcl_desc.h>
@@ -140,6 +148,9 @@ typedef enum {
     EZB_ZCL_CMD_IAS_ZONE_ZONE_ENROLL_REQUEST_ID             = 0x01U, /*!< ZoneEnrollRequest command. */
 } ezb_zcl_ias_zone_client_cmd_id_t;
 
+/**
+ * @brief Cluster configuration for the IasZone cluster.
+ */
 typedef ezb_zcl_ias_zone_cluster_server_config_t ezb_zcl_ias_zone_cluster_config_t;
 
 /**
@@ -201,3 +212,5 @@ void ezb_zcl_ias_zone_cluster_server_deinit(uint8_t ep_id);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_IAS_ZONE_DESC_H */

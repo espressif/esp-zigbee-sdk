@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file defines the ZCL attribute reporting management API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_REPORTING_H
+#define ESP_ZIGBEE_ZCL_REPORTING_H
 
 #include <ezbee/zcl/zcl_common.h>
 
@@ -20,6 +28,11 @@ extern "C" {
  */
 typedef void *ezb_zcl_reporting_info_t;
 
+/**
+ * @def EZB_ZCL_INVALID_REPORTING_INFO
+ *
+ * The invalid reporting information handle.
+ */
 #define EZB_ZCL_INVALID_REPORTING_INFO NULL
 
 /**
@@ -103,3 +116,5 @@ ezb_err_t ezb_zcl_reporting_info_remove(ezb_zcl_reporting_info_t info);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_REPORTING_H */

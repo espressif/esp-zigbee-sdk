@@ -26,7 +26,6 @@ extern "C" {
 #define esp_zb_ias_wd_cluster_create(ias_wd_cfg) NULL
 #define esp_zb_electrical_meas_cluster_create(electrical_cfg) NULL
 #define esp_zb_ota_cluster_create(ota_cfg) NULL
-#define esp_zb_diagnostics_cluster_create(diag_cfg) NULL
 #define esp_zb_drlc_cluster_create(drlc_cfg) NULL
 #define esp_zb_cluster_list_add_commissioning_cluster(cluster_list, attr_list, role_mask) ESP_ERR_NOT_SUPPORTED
 #define esp_zb_cluster_list_add_ias_zone_cluster(cluster_list, attr_list, role_mask) ESP_ERR_NOT_SUPPORTED
@@ -34,7 +33,6 @@ extern "C" {
 #define esp_zb_cluster_list_add_ias_wd_cluster(cluster_list, attr_list, role_mask) ESP_ERR_NOT_SUPPORTED
 #define esp_zb_cluster_list_add_electrical_meas_cluster(cluster_list, attr_list, role_mask) ESP_ERR_NOT_SUPPORTED
 #define esp_zb_cluster_list_add_ota_cluster(cluster_list, attr_list, role_mask) ESP_ERR_NOT_SUPPORTED
-#define esp_zb_cluster_list_add_diagnostics_cluster(cluster_list, attr_list, role_mask) ESP_ERR_NOT_SUPPORTED
 #define esp_zb_cluster_list_add_drlc_cluster(cluster_list, attr_list, role_mask) ESP_ERR_NOT_SUPPORTED
 
 typedef ezb_zcl_basic_cluster_server_config_t                      esp_zb_basic_cluster_cfg_t;
@@ -67,8 +65,7 @@ typedef ezb_zcl_price_cluster_config_t                             esp_zb_price_
 typedef ezb_zcl_dehumidification_control_cluster_server_config_t   esp_zb_dehumidification_control_cluster_cfg_t;
 typedef ezb_zcl_device_temp_config_cluster_server_config_t         esp_zb_device_temp_config_cluster_cfg_t;
 typedef ezb_zcl_alarms_cluster_server_config_t                     esp_zb_alarms_cluster_cfg_t;
-typedef ezb_zcl_electrical_measurement_cluster_server_config_t     esp_zb_electrical_meas_cluster_cfg_t;
-typedef ezb_zcl_color_control_cluster_server_config_t              esp_zb_color_control_cluster_cfg_t;
+typedef ezb_zcl_diagnostics_cluster_config_t                       esp_zb_diagnostics_cluster_cfg_t;
 
 typedef struct esp_zb_commissioning_cluster_cfg_s {
     uint16_t           short_address;
@@ -121,9 +118,6 @@ typedef struct esp_zb_ota_cluster_cfg_s {
     esp_zb_ieee_addr_t ota_upgrade_server_id;
     uint8_t            ota_image_upgrade_status;
 } esp_zb_ota_cluster_cfg_t;
-
-typedef struct esp_zb_diagnostics_cluster_cfg_s {
-} esp_zb_diagnostics_cluster_cfg_t;
 
 typedef struct esp_zb_drlc_cluster_cfg_s {
     uint8_t  utility_enrollment_group;
@@ -219,6 +213,14 @@ typedef struct esp_zb_humidity_meas_cluster_cfg_s {
     uint16_t min_value;      /*!<  The attribute indicates minimum value of the measured value */
     uint16_t max_value;      /*!<  The attribute indicates maximum value of the measured value */
 } esp_zb_humidity_meas_cluster_cfg_t;
+
+/**
+ * @brief Zigbee standard mandatory attribute for electrical measurement cluster
+ *
+ */
+typedef struct esp_zb_electrical_meas_cluster_cfg_s {
+    uint32_t measured_type;  /*!<  This attribute indicates a device's measurement type */
+} esp_zb_electrical_meas_cluster_cfg_t;
 
 /**
  * @brief Zigbee standard mandatory attribute for occupancy sensing cluster
@@ -716,6 +718,16 @@ esp_zb_attribute_list_t *esp_zb_multistate_output_cluster_create(esp_zb_multista
  *
  */
 esp_zb_attribute_list_t *esp_zb_multistate_value_cluster_create(esp_zb_multistate_value_cluster_cfg_t *multistate_value_cfg);
+
+/**
+ * @brief  Create a standard diagnostics attribute list
+ *
+ * @param[in] diag_cfg  Configuration parameters for this cluster defined by @ref esp_zb_diagnostics_cluster_cfg_s
+ *
+ * @return pointer to attribute list @ref esp_zb_attribute_list_s
+ *
+ */
+esp_zb_attribute_list_t *esp_zb_diagnostics_cluster_create(esp_zb_diagnostics_cluster_cfg_t *diag_cfg);
 
 /**
  * @brief  Create a standard metering attribute list
@@ -1425,6 +1437,22 @@ esp_err_t esp_zb_cluster_list_add_multistate_value_cluster(esp_zb_cluster_list_t
 esp_err_t esp_zb_cluster_list_add_metering_cluster(esp_zb_cluster_list_t   *cluster_list,
                                                    esp_zb_attribute_list_t *attr_list,
                                                    uint8_t                  role_mask);
+
+/**
+ * @brief Add diagnostics cluster (attribute list) in a cluster list.
+ *
+ * @param[in] cluster_list A pointer to cluster list @ref esp_zb_cluster_list_s
+ * @param[in] attr_list  An attribute list which wants to add
+ * @param[in] role_mask  A role of server or client for this cluster (attribute list) refer to esp_zb_zcl_cluster_role_t
+ *
+ * @return
+ *      - ESP_OK on success
+ *      - ESP_ERR_INVALID_ARG if cluster list not initialized
+ *
+ */
+esp_err_t esp_zb_cluster_list_add_diagnostics_cluster(esp_zb_cluster_list_t *cluster_list,
+                                                      esp_zb_attribute_list_t *attr_list,
+                                                      uint8_t role_mask);
 
 /**
  * @brief Add meter identification cluster (attribute list) in a cluster list.

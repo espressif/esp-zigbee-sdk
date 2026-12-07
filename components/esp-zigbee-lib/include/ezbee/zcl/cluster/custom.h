@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file defines the ZCL custom cluster registration API and callbacks.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_CUSTOM_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_CUSTOM_H
 
 #include <ezbee/zcl/zcl_common.h>
 
@@ -103,7 +111,6 @@ typedef struct ezb_zcl_custom_cmd_s {
 
 /**
  * @brief Structure for the ZCL Custom cluster command request.
- * @anchor ezb_zcl_custom_cluster_cmd_t
  */
 typedef ezb_zcl_custom_cmd_t ezb_zcl_custom_cluster_cmd_t;
 
@@ -188,3 +195,5 @@ ezb_err_t ezb_zcl_custom_cluster_handlers_register(const ezb_zcl_custom_cluster_
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_CUSTOM_H */

@@ -1,12 +1,12 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
 /**
- * @file zdo_dev_srv_disc.h
- * @brief Zigbee Device Object (ZDO) Device and Service Discovery API
+ * @file
+ * @brief This file includes the ZDO Device and Service Discovery API.
  *
  * This header file provides APIs for device and service discovery operations in a Zigbee network.
  * Device discovery allows devices to find and learn about other devices in the network, including
@@ -27,6 +27,9 @@
  */
 
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZDO_DEV_SRV_DISC_H
+#define ESP_ZIGBEE_ZDO_DEV_SRV_DISC_H
 
 #include <ezbee/core_types.h>
 
@@ -562,3 +565,5 @@ ezb_err_t ezb_zdo_sys_srv_disc_req(const ezb_zdo_sys_srv_disc_req_t *req);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZDO_DEV_SRV_DISC_H */
