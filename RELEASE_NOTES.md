@@ -1,5 +1,30 @@
 # Espressif Zigbee SDK Release Notes
 
+## 08-Dec-2026
+2.1.1 version release of ESP-ZIGBEE-SDK is based on esp-idf v5.5.6
+
+### Features
+- Added support for Zigbee Test Profile (ZTP).
+- Added support for MAC and stack diagnostic counters.
+- Added APS group table management APIs.
+- Added APS binding table management APIs.
+- Added APS device key pair management APIs.
+- Added support for non-volatile dataset storage of ZGP proxy table.
+- Added support for the ZCL Diagnostics cluster.
+- Added `ezb_zcl_fragment_set_enabled()` and `ezb_zcl_fragment_is_enabled()` for ZCL command fragmentation.
+- Added `ezb_zcl_alarms_table_add_alarm()` to add entries to the alarm table.
+
+### Bug Fixes
+- Fixed the issue that data remained in the NWK address table after leaving the network.
+- Fixed the unexpected reset of the APS device key pair dataset after the core de-initialization.
+- Fixed the regression that some data model APIs can not be called before the core initialization.
+- Fixed the issue that the `alarm_count` attribute of ZCL Alarms did not reflect the count of alarm table.
+- Fixed the crash when ZCL On/Off `OffWithEffect` command was received and `GlobalSceneControl`
+  attribute was present.
+- Fixed the issue of ZCL OTA Upgrade client that image blocks might missing when `ImageBlockRsp`
+  arrived out of order.
+
+
 ## 30-Oct-2026
 2.1.0 version release of ESP-ZIGBEE-SDK is based on esp-idf v5.5.6
 
