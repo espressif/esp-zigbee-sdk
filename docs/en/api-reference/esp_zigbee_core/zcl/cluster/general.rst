@@ -127,6 +127,11 @@ Multistate Value
 .. include-build-file:: inc/multistate_value_desc.inc
 .. include-build-file:: inc/multistate_value.inc
 
+Diagnostics
+-----------
+.. include-build-file:: inc/diagnostics_desc.inc
+.. include-build-file:: inc/diagnostics.inc
+
 Poll Control
 ------------
 

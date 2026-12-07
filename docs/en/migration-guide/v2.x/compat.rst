@@ -172,6 +172,4 @@ there are still some behavioral changes introduced due to the different implemen
     - The following clusters are not supported yet in v2.x:
 
         - commissioning
-        - diagnostics
         - drlc
-        - green_power

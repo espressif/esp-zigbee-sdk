@@ -7,3 +7,4 @@ API Reference
 -------------
 
 .. include-build-file:: inc/secur.inc
+.. include-build-file:: inc/secur_keys.inc

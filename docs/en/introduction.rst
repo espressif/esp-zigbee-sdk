@@ -127,6 +127,7 @@ The following clusters are supported:
      metering                               0x0702
      meter_identification                   0x0b01
      electrical_measurement                 0x0b04
+     diagnostics                            0x0b05
      touchlink_commissioning                0x1000
    =====================================  ============
 
