@@ -24,9 +24,9 @@
                        .dis_default_rsp = true},                                                                            \
     }
 
-static uint8_t *generate_data(uint8_t ep_id)
+static void generate_data(uint8_t ep_id, uint8_t **out_data, uint16_t *out_len)
 {
-    static uint8_t data[1024] = {0};
+    static uint8_t data[ESP_ZIGBEE_CUSTOMIZED_DATA_STREAM_DATA_MAX_SIZE] = {0};
 
     ezb_zcl_attr_desc_t *data_length_attr_desc =
         ezb_zcl_get_attr_desc(ep_id, ESP_ZIGBEE_CUSTOMIZED_DATA_STREAM_CLUSTER_ID, EZB_ZCL_CLUSTER_SERVER,
@@ -37,13 +37,17 @@ static uint8_t *generate_data(uint8_t ep_id)
                               ESP_ZIGBEE_CUSTOMIZED_DATA_STREAM_DATA_BEGIN_ATTR_ID, EZB_ZCL_STD_MANUF_CODE);
     assert(data_begin_attr_desc);
     uint16_t length = 0;
-    uint16_t  begin = 0;
+    uint16_t begin  = 0;
     ezb_zcl_attr_desc_get_value(data_length_attr_desc, &length);
     ezb_zcl_attr_desc_get_value(data_begin_attr_desc, &begin);
+
+    length = length > sizeof(data) ? sizeof(data) : length;
     for (uint16_t i = 0; i < length; i++) {
-        data[i] = i + begin;
+        data[i] = (uint8_t)(i + begin);
     }
-    return data;
+
+    *out_len = length;
+    *out_data = data;
 }
 
 static ezb_err_t customized_data_stream_server_get_data_response(const ezb_zcl_cmd_hdr_t *header)
@@ -51,10 +55,25 @@ static ezb_err_t customized_data_stream_server_get_data_response(const ezb_zcl_c
     ezb_zcl_custom_cluster_cmd_t cmd_req = {
         .cmd_ctrl    = CMD_HDR_TO_RSP(header),
         .cmd_id      = ESP_ZIGBEE_CUSTOMIZED_DATA_STREAM_QUERY_DATA_RSP_CMD_ID,
-        .data_length = ESP_ZIGBEE_CUSTOMIZED_DATA_STREAM_DATA_LENGTH_DEFAULT_VALUE,
-        .data        = (void *)generate_data(header->dst_ep),
     };
+
+    generate_data(header->dst_ep, &cmd_req.data, &cmd_req.data_length);
+
     return ezb_zcl_custom_cluster_cmd_req(&cmd_req);
+}
+
+static ezb_zcl_status_t customized_data_stream_server_check_value(uint16_t attr_id, uint8_t ep_id, void *value)
+{
+    ezb_zcl_status_t ret = EZB_ZCL_STATUS_SUCCESS;
+
+    (void)ep_id;
+    if (attr_id == ESP_ZIGBEE_CUSTOMIZED_DATA_STREAM_DATA_LENGTH_ATTR_ID) {
+        ret = value != NULL
+            ? (*(uint16_t *)value <= ESP_ZIGBEE_CUSTOMIZED_DATA_STREAM_DATA_MAX_SIZE ? EZB_ZCL_STATUS_SUCCESS : EZB_ZCL_STATUS_INVALID_VALUE)
+            : EZB_ZCL_STATUS_INVALID_VALUE;
+    }
+
+    return ret;
 }
 
 static ezb_err_t zcl_default_rsp_cmd_req(const ezb_zcl_cmd_hdr_t *header, ezb_zcl_status_t status)
@@ -132,7 +151,7 @@ void esp_zigbee_zcl_customized_data_stream_server_init(uint8_t ep_id)
         .cluster_id     = ESP_ZIGBEE_CUSTOMIZED_DATA_STREAM_CLUSTER_ID,
         .cluster_role   = EZB_ZCL_CLUSTER_SERVER,
         .process_cmd_cb = customized_data_stream_server_cmd_handler,
-        .check_value_cb = NULL,
+        .check_value_cb = customized_data_stream_server_check_value,
         .write_attr_cb  = NULL,
         .cmd_disc_cb    = customized_data_stream_server_disc_cmd_handler,
     };
