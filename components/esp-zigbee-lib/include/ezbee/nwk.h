@@ -1,7 +1,12 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
+ */
+
+/**
+ * @file
+ * @brief This file defines Zigbee network layer API.
  */
 
 #pragma once
@@ -19,7 +24,6 @@ extern "C" {
 
 /**
  * @brief Enum of the Zigbee network device type
- * @anchor ezb_nwk_device_type_t
  */
 typedef enum {
     EZB_NWK_DEVICE_TYPE_COORDINATOR = 0x0, /*!< Device - Coordinator */
@@ -30,7 +34,6 @@ typedef enum {
 
 /**
  * @brief Enumeration of Zigbee network command status code
- * @anchor ezb_nwk_network_status_t
  */
 typedef enum {
     EZB_NWK_NETWORK_STATUS_LEGACY_NO_ROUTE_AVAILABLE   = 0x00U, /*!< No route available */
@@ -58,7 +61,6 @@ typedef enum {
 
 /**
  * @brief End Device (ED) timeout request
- * @anchor ezb_nwk_ed_timeout_e
  */
 enum ezb_nwk_ed_timeout_e {
     EZB_NWK_ED_TIMEOUT_10SEC    = 0U,  /*!< 10 seconds */
@@ -86,7 +88,7 @@ typedef uint8_t ezb_nwk_ed_timeout_t;
 #define EZB_NWK_INFO_ITERATOR_INIT NULL    /*!< Initializer for ezb_neighbor_info_iterator_t. */
 #define EZB_NWK_INFO_ITERATOR_EOT  NULL    /*!< Indicate the iterator reach the End of Table. */
 
-#define EZB_NWK_MAX_SOURCE_ROUTE (12U)
+#define EZB_NWK_MAX_SOURCE_ROUTE (12U)     /*!< The maximum hops supported in source route. */
 
 /**
  * @brief Iterator used to iterate through the tables of network information.
@@ -96,7 +98,6 @@ typedef void* ezb_nwk_info_iterator_t;
 
 /**
  * @brief Relationship of network neighbor
- * @anchor ezb_nwk_relationship_t
  */
 typedef enum {
     EZB_NWK_RELATIONSHIP_PARENT                = 0U, /*!< The peer device is the parent of current device. */
@@ -127,7 +128,6 @@ typedef struct ezb_nwk_neighbor_info_s {
 
 /**
  * @brief State of the network route
- * @anchor ezb_nwk_route_state_t
  */
 typedef enum {
     EZB_NWK_ROUTE_STATE_ACTIVE               = 0U, /*!< The route is active. */
@@ -204,7 +204,6 @@ uint32_t ezb_nwk_get_frame_counter(void);
 
 /**
  * @brief Enable/Disable Rx when device is in IDLE state.
- * @anchor ezb_nwk_set_rx_on_when_idle
  *
  * @note Please DO NOT change this value after the device is joined the network.
  *
@@ -215,7 +214,6 @@ void ezb_nwk_set_rx_on_when_idle(bool rx_on);
 
 /**
  * @brief Get the current state of RxOnWhenIdle.
- * @anchor ezb_nwk_get_rx_on_when_idle
  *
  * @return The state of RxOnWhenIdle.
  */
@@ -247,7 +245,6 @@ uint8_t ezb_nwk_get_max_children(void);
 
 /**
  * @brief Set the IEEE (extended) address of the device.
- * @anchor ezb_nwk_set_extended_address
  *
  * @note Set this function AFTER @ref ezb_core_init called, if user wants to set specific address
  *       which is different from the MAC address.
@@ -258,7 +255,6 @@ void ezb_nwk_set_extended_address(const ezb_extaddr_t *extaddr);
 
 /**
  * @brief Get the IEEE (extended) address of the device.
- * @anchor ezb_nwk_get_extended_address
  *
  * @param[out] extaddr The pointer to the 64-bit of IEEE address, in little-endian.
  */
@@ -266,7 +262,6 @@ void ezb_nwk_get_extended_address(ezb_extaddr_t *extaddr);
 
 /**
  * @brief Set the network (short) address of the device.
- * @anchor ezb_nwk_set_short_address
  *
  * @param[in] short_addr The 16-bit network (short) address.
  */
@@ -274,7 +269,6 @@ void ezb_nwk_set_short_address(ezb_shortaddr_t short_addr);
 
 /**
  * @brief Get the network (short) address of the device.
- * @anchor ezb_nwk_get_short_address
  *
  * @return 16-bit Zigbee short address, in little-endian.
  */
@@ -282,7 +276,6 @@ ezb_shortaddr_t ezb_nwk_get_short_address(void);
 
 /**
  * @brief Set the extended PAN ID of the network.
- * @anchor ezb_nwk_set_extended_panid
  *
  * @note Please do not use this function to set the extended PAN ID, use @ref ezb_set_use_extended_panid instead.
  *
@@ -292,7 +285,6 @@ void ezb_nwk_set_extended_panid(const ezb_extpanid_t *extpanid);
 
 /**
  * @brief Get the extended PAN ID of the network.
- * @anchor ezb_nwk_get_extended_panid
  *
  * @param[out] extpanid The pointer to the 64-bit of extended PAN ID, in little-endian.
  */
@@ -300,7 +292,6 @@ void ezb_nwk_get_extended_panid(ezb_extpanid_t *extpanid);
 
 /**
  * @brief Set the PAN ID of the network.
- * @anchor ezb_nwk_set_panid
  *
  * @note The PAN ID will be set from the network PIB to the IEEE802154 PIB
  *
@@ -310,7 +301,6 @@ void ezb_nwk_set_panid(ezb_panid_t panid);
 
 /**
  * @brief Get the PAN ID of the network.
- * @anchor ezb_nwk_get_panid
  *
  * @return 16-bit PAN ID, in little-endian.
  */
@@ -318,7 +308,6 @@ ezb_panid_t ezb_nwk_get_panid(void);
 
 /**
  * @brief Get the currently used channel.
- * @anchor ezb_nwk_get_current_channel
  *
  * @return 8-bit Zigbee network channel number
  */
@@ -326,7 +315,6 @@ uint8_t ezb_nwk_get_current_channel(void);
 
 /**
  * @brief Set the tx power.
- * @anchor ezb_nwk_set_tx_power
  *
  * @param[in] power The tx power in dBm.
  */
@@ -334,7 +322,6 @@ void ezb_nwk_set_tx_power(int8_t power);
 
 /**
  * @brief Get the tx power.
- * @anchor ezb_nwk_get_tx_power
  *
  * @param[out] power The tx power in dBm.
  */
@@ -520,7 +507,6 @@ const char *ezb_nwk_network_status_to_string(ezb_nwk_network_status_t status);
 
 /**
  * @brief Enumeration of network scan types
- * @anchor ezb_nwk_scan_type_t
  */
 enum ezb_nwk_scan_type_e {
     EZB_NWK_SCAN_TYPE_ED = 0,     /*!< Energy detection */

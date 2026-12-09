@@ -1,12 +1,12 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
 /**
- * @file zdo_bind_mgmt.h
- * @brief Zigbee Device Object (ZDO) Binding Management API
+ * @file
+ * @brief This file includes the ZDO Binding Management API.
  *
  * This header file provides APIs for managing bindings in a Zigbee network.
  * Bindings establish relationships between source and destination devices,
@@ -21,6 +21,9 @@
  */
 
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZDO_BIND_MGMT_H
+#define ESP_ZIGBEE_ZDO_BIND_MGMT_H
 
 #include <ezbee/core_types.h>
 
@@ -131,3 +134,5 @@ ezb_err_t ezb_zdo_unbind_req(const ezb_zdo_unbind_req_t *req);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZDO_BIND_MGMT_H */

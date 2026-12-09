@@ -4,6 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file defines the version of the Espressif Zigbee stack.
+ */
+
 #pragma once
 
 /**
@@ -30,7 +35,7 @@
  * The patch version of the SDK.
  */
 #ifndef ESP_ZIGBEE_VER_PATCH
-#define ESP_ZIGBEE_VER_PATCH 0
+#define ESP_ZIGBEE_VER_PATCH 1
 #endif
 
 /**

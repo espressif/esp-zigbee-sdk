@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL OTA Upgrade cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_OTA_UPGRADE_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_OTA_UPGRADE_H
 
 #include <ezbee/zcl/cluster/ota_upgrade_desc.h>
 #include <ezbee/zcl/cluster/ota_file.h>
@@ -70,13 +78,11 @@ enum {
 
 /**
  * @brief Type for the ZCL OTA Upgrade status code.
- * @anchor ezb_zcl_ota_upgrade_status_code_t
  */
 typedef ezb_zcl_status_t ezb_zcl_ota_upgrade_status_code_t;
 
 /**
  * @brief Enumeration for the ZCL OTA Upgrade image notify payload type.
- * @anchor ezb_zcl_ota_upgrade_image_notify_payload_type_t
  */
 typedef enum {
     EZB_ZCL_OTA_UPGRADE_IMAGE_NOTIFY_PAYLOAD_TYPE_JITTER                    = 0x00U, /*!< Jitter */
@@ -87,7 +93,6 @@ typedef enum {
 
 /**
  * @brief Enumeration for the ZCL OTA Upgrade progress type.
- * @anchor ezb_zcl_ota_upgrade_progress_t
  */
 typedef enum {
     EZB_ZCL_OTA_UPGRADE_PROGRESS_START,     /*!< Progress: Start */
@@ -196,7 +201,12 @@ typedef struct ezb_zcl_ota_upgrade_query_next_image_rsp_message_s {
         ezb_zcl_ota_upgrade_new_image_t image; /*!< New image information. */
     } in;                                      /*!< Input: parsed fields from the request. */
     struct {
-        ezb_zcl_status_t result; /*!< Status of processing in application. */
+        ezb_zcl_status_t result; /*!< Status of processing in application.
+                                      It determines the next action of the OTA upgrade process on the client:
+                                      - EZB_ZCL_STATUS_SUCCESS: The new image is accepted for download. The OTA upgrade process
+                                        will start only if the image_type and manuf_code attributes match those of new_image
+                                        and its file_version has not already been downloaded.
+                                      - Otherwise, the OTA upgrade process will be terminated.*/
     } out;                       /*!< Output: result to send back. */
 } ezb_zcl_ota_upgrade_query_next_image_rsp_message_t;
 
@@ -402,7 +412,6 @@ ezb_err_t ezb_zcl_ota_upgrade_image_notify_cmd_req(const ezb_zcl_ota_upgrade_ima
 
 /**
  * @brief Add an OTA image file to the OTA server.
- * @anchor ezb_zcl_ota_upgrade_add_ota_file
  *
  * This function provides a raw pointer method for supplying the OTA image to the OTA server.
  *
@@ -419,7 +428,6 @@ ezb_zcl_ota_file_handle_t ezb_zcl_ota_upgrade_add_ota_file(uint8_t ep_id, const 
 
 /**
  * @brief Add an external OTA image file to the OTA server.
- * @anchor ezb_zcl_ota_upgrade_add_external_ota_file
  *
  * This function provides a callback method for supplying OTA image data to the OTA server on demand.
  * The application is responsible for reading the requested portion of the OTA image through @p ota_file.read.
@@ -433,7 +441,6 @@ ezb_zcl_ota_file_handle_t ezb_zcl_ota_upgrade_add_external_ota_file(uint8_t ep_i
 
 /**
  * @brief Find a OTA file handle by the OTA file ID.
- * @anchor ezb_zcl_ota_upgrade_find_file_handle
  *
  * @param ep_id       Endpoint ID of the OTA server.
  * @param user_handle User handle of the OTA file, @ref ezb_zcl_ota_file_user_handle_t.
@@ -443,7 +450,6 @@ ezb_zcl_ota_file_handle_t ezb_zcl_ota_upgrade_find_file_handle(uint8_t ep_id, ez
 
 /**
  * @brief Remove an OTA file from the OTA server.
- * @anchor ezb_zcl_ota_upgrade_remove_ota_file
  *
  * @param ep_id  Endpoint ID of the OTA server.
  * @param handle Handle of the OTA file @ref ezb_zcl_ota_file_handle_t to be removed.
@@ -497,3 +503,5 @@ ezb_err_t ezb_zcl_ota_upgrade_set_download_retry(uint8_t ep_id, uint8_t retry, u
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_OTA_UPGRADE_H */

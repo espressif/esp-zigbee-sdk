@@ -27,6 +27,7 @@ INPUT   = \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/core_types.h                                         \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/core.h                                               \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/secur.h                                              \
+          $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/secur_keys.h                                         \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/mac.h                                                \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/nwk.h                                                \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/aps.h                                                \
@@ -46,6 +47,7 @@ INPUT   = \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zdo/zdo_dev_srv_disc.h                               \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zdo/zdo_nwk_mgmt.h                                   \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zdo/zdo_type.h                                       \
+          $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/ztp.h                                                \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zha.h                                                \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zcl.h                                                \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zcl/zcl_common.h                                     \
@@ -79,6 +81,8 @@ INPUT   = \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zcl/cluster/device_temp_config.h                     \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zcl/cluster/door_lock_desc.h                         \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zcl/cluster/door_lock.h                              \
+          $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zcl/cluster/diagnostics_desc.h                       \
+          $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zcl/cluster/diagnostics.h                            \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zcl/cluster/electrical_measurement_desc.h            \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zcl/cluster/electrical_measurement.h                 \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zcl/cluster/fan_control_desc.h                       \
@@ -145,6 +149,10 @@ INPUT   = \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zcl/cluster/wind_speed_measurement_desc.h            \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zcl/cluster/temperature_measurement_desc.h           \
           $(PROJECT_PATH)/components/esp-zigbee-lib/include/ezbee/zcl/cluster/simple_measurement.h                     \
+
+EXCLUDE_SYMBOLS = ESP_ZIGBEE_*_H                                    \
+                  EZB_ZCL_CLUSTER_ID_*_INIT                         \
+                  EZB_ZCL_CLUSTER_ID_*_DEINIT
 
 ## Get warnings for functions that have no documentation for their parameters or return value
 ##

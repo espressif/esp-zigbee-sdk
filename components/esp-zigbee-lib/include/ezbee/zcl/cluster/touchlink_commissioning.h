@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Touchlink Commissioning cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_TOUCHLINK_COMMISSIONING_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_TOUCHLINK_COMMISSIONING_H
 
 #include <ezbee/zcl/cluster/touchlink_commissioning_desc.h>
 
@@ -157,3 +165,5 @@ ezb_err_t ezb_zcl_touchlink_ep_info_cmd_req(const ezb_zcl_touchlink_ep_info_cmd_
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_TOUCHLINK_COMMISSIONING_H */

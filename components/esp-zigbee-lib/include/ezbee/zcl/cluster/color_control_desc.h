@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the definitions and data model API of the ZCL ColorControl cluster.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_COLOR_CONTROL_DESC_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_COLOR_CONTROL_DESC_H
 
 #include <ezbee/zcl/zcl_common.h>
 #include <ezbee/zcl/zcl_desc.h>
@@ -511,6 +519,9 @@ typedef enum {
     EZB_ZCL_CMD_COLOR_CONTROL_STEP_COLOR_TEMPERATURE_ID              = 0x4CU, /*!< StepColorTemperature command. */
 } ezb_zcl_color_control_server_cmd_id_t;
 
+/**
+ * @brief Cluster configuration for the ColorControl cluster.
+ */
 typedef ezb_zcl_color_control_cluster_server_config_t ezb_zcl_color_control_cluster_config_t;
 
 /**
@@ -572,3 +583,5 @@ void ezb_zcl_color_control_cluster_server_deinit(uint8_t ep_id);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_COLOR_CONTROL_DESC_H */

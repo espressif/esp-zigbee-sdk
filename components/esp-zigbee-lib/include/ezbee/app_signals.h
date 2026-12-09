@@ -1,7 +1,12 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
+ */
+
+/**
+ * @file
+ * @brief This file defines application signal API.
  */
 
 #pragma once
@@ -41,7 +46,6 @@ typedef enum ezb_app_signal_group_e {
 
 /**
  * @brief signal passed to the ezb_application_signal_handler
- * @anchor ezb_app_signal_type_e
  */
 enum ezb_app_signal_type_e {
     /*
@@ -413,7 +417,6 @@ enum ezb_app_signal_type_e {
 
 /**
  * @brief The type of application signal, see @ref ezb_app_signal_type_e
- * @anchor ezb_app_signal_type_t
  */
 typedef uint16_t ezb_app_signal_type_t;
 
@@ -582,13 +585,11 @@ typedef struct ezb_secur_signal_tclk_ready_params_s {
 
 /**
  * @brief The application signal struct for ezb_app_signal_handler
- * @anchor ezb_app_signal_t
  */
 typedef void *ezb_app_signal_t;
 
 /**
  * @brief The pointer to the application signal handler function
- * @anchor ezb_app_signal_handler_t
  *
  * @param[in] app_signal The pointer to the application signal, @ref ezb_app_signal_t
  *

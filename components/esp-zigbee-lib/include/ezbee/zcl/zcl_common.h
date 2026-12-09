@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file defines the ZCL common types and helpers.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_COMMON_H
+#define ESP_ZIGBEE_ZCL_COMMON_H
 
 #include <ezbee/core_types.h>
 
@@ -153,6 +161,7 @@ typedef struct ezb_zcl_cmd_hdr_s {
     uint8_t       fc;         /*!< Frame control of header of the received command. */
     uint16_t      manuf_code; /*!< Manufacturer code. */
     uint8_t       tsn;        /*!< Transaction sequence number. */
+    uint8_t       lqi;        /*!< Link quality indicator. */
     int8_t        rssi;       /*!< Received signal strength indicator in dBm. */
     uint8_t       cmd_id;     /*!< Identifier of the command. */
 } ezb_zcl_cmd_hdr_t;
@@ -293,6 +302,24 @@ bool ezb_zcl_attr_type_is_discrete(ezb_zcl_attr_type_t attr_type);
  */
 bool ezb_zcl_attr_is_reportable(ezb_zcl_attr_desc_t attr_desc);
 
+/**
+ * @brief Set if fragmentation is permitted for ZCL commands.
+ *
+ * Fragmentation is disabled by default.
+ *
+ * @param[in] is_permitted True to permit fragmentation, false otherwise.
+ */
+ void ezb_zcl_set_fragmentation_permitted(bool is_permitted);
+
+ /**
+  * @brief Check whether fragmentation is permitted for ZCL commands.
+  *
+  * @return True if fragmentation is permitted, false otherwise.
+  */
+ bool ezb_zcl_is_fragmentation_permitted(void);
+
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_COMMON_H */

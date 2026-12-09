@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL IAS Ancillary Control Equipment cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_IAS_ACE_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_IAS_ACE_H
 
 #include <ezbee/zcl/cluster/ias_ace_desc.h>
 
@@ -683,3 +691,5 @@ ezb_err_t ezb_zcl_ias_ace_panel_status_changed_cmd_req(const ezb_zcl_ias_ace_pan
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_IAS_ACE_H */

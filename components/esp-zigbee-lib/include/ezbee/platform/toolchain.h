@@ -1,7 +1,12 @@
 /*
- * SPDX-FileCopyrightText: 2024 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2024-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
+ */
+
+/**
+ * @file
+ * @brief This file defines the toolchain abstraction layer.
  */
 
 #pragma once
@@ -114,6 +119,14 @@ extern "C" {
  * Compiler-specific deprecated symbol modifier.
  *
  */
+
+/**
+ * @def EZB_DEPRECATED_MSG
+ *
+ * Compiler-specific deprecated symbol modifier with a message.
+ *
+ */
+
 #if EZB_HAS_GNU_ATTRIBUTE(deprecated)
 #define EZB_DEPRECATED __attribute__((deprecated))
 #define EZB_DEPRECATED_MSG(msg) __attribute__((deprecated (msg)))
@@ -125,9 +138,17 @@ extern "C" {
 /**
  * @def EZB_UNAVAILABLE
  *
- * Compiler-specific deprecated symbol modifier.
+ * Compiler-specific unavailable symbol modifier.
  *
  */
+
+/**
+ * @def EZB_UNAVAILABLE_MSG
+ *
+ * Compiler-specific unavailable symbol modifier with a message.
+ *
+ */
+
 #if EZB_HAS_GNU_ATTRIBUTE(unavailable)
 #define EZB_UNAVAILABLE __attribute__((unavailable))
 #define EZB_UNAVAILABLE_MSG(msg) __attribute__((unavailable (msg)))
@@ -167,21 +188,42 @@ extern "C" {
 #error "constructor" attribute is not supported by the toolchain!
 #endif
 
+/**
+ * @def EZB_FALLTHROUGH
+ *
+ * Compiler-specific indication that a fallthrough is intended.
+ *
+ */
 #if EZB_HAS_GNU_ATTRIBUTE(fallthrough)
 #define EZB_FALLTHROUGH __attribute__((fallthrough))
 #else
 #define EZB_FALLTHROUGH
 #endif
 
+/**
+ * @def EZB_MAYBE_UNUSED
+ *
+ * Compiler-specific indication that a variable is maybe unused.
+ *
+ */
 #if EZB_HAS_GNU_ATTRIBUTE(unused)
 #define EZB_MAYBE_UNUSED __attribute__((unused))
 #else
 #define EZB_MAYBE_UNUSED
 #endif
 
+/**
+ * @def EZB_ALIAS
+ *
+ * Compiler-specific indication that a symbol is an alias for another symbol.
+ *
+ * @param[in] alias_name The name of the alias.
+ *
+ */
 #if EZB_HAS_GNU_ATTRIBUTE(alias)
 #define EZB_ALIAS(alias_name) __attribute__((alias(#alias_name)))
 #else
+#define EZB_ALIAS
 #error "alias" attribute is not supported by the toolchain!
 #endif
 

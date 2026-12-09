@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file defines the Touchlink commissioning API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_TOUCHLINK_H
+#define ESP_ZIGBEE_TOUCHLINK_H
 
 #include <ezbee/core.h>
 
@@ -33,7 +41,6 @@ enum {
 
 /**
  * @brief Touchlink action permission type
- * @anchor ezb_touchlink_action_t
  *
  * For a Touchlink initiator:
  * - EZB_TOUCHLINK_ACTION_SELECTED_TARGET: The target is selected by the initiator.
@@ -167,7 +174,7 @@ uint8_t ezb_touchlink_get_channel(void);
  * For a Touchlink target:
  * - The channel determines which channel the device stays on while waiting for commissioning.
  *   If the device is factory-new, this channel is also used to propose the network channel.
- * 
+ *
  * If not set, it will be randomly selected from the sets configured by
  *   bdb_comm_set_primary_channel_set() and bdb_comm_set_secondary_channel_set().
  *
@@ -199,3 +206,5 @@ ezb_err_t ezb_touchlink_send_reset_to_factory_new_req(const ezb_extaddr_t *ieee_
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_TOUCHLINK_H */

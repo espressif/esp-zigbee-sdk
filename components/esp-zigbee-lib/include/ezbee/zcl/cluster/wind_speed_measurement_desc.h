@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the definitions and data model API of the ZCL WindSpeedMeasurement cluster.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_WIND_SPEED_MEASUREMENT_DESC_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_WIND_SPEED_MEASUREMENT_DESC_H
 
 #include <ezbee/zcl/zcl_common.h>
 #include <ezbee/zcl/zcl_desc.h>
@@ -60,6 +68,9 @@ typedef struct ezb_zcl_wind_speed_measurement_cluster_server_config_s {
 /** @brief Maximum value of Tolerance in WindSpeedMeasurement cluster */
 #define EZB_ZCL_WIND_SPEED_MEASUREMENT_TOLERANCE_MAX_VALUE (0x0308)
 
+/**
+ * @brief Cluster configuration for the WindSpeedMeasurement cluster.
+ */
 typedef ezb_zcl_wind_speed_measurement_cluster_server_config_t ezb_zcl_wind_speed_measurement_cluster_config_t;
 
 /**
@@ -123,3 +134,5 @@ void ezb_zcl_wind_speed_measurement_cluster_server_deinit(uint8_t ep_id);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_WIND_SPEED_MEASUREMENT_DESC_H */

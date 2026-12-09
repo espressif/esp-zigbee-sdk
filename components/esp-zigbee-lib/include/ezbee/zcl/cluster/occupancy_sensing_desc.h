@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the definitions and data model API of the ZCL OccupancySensing cluster.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_OCCUPANCY_SENSING_DESC_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_OCCUPANCY_SENSING_DESC_H
 
 #include <ezbee/zcl/zcl_common.h>
 #include <ezbee/zcl/zcl_desc.h>
@@ -156,6 +164,9 @@ typedef enum {
 /** @brief Maximum value of PhysicalContactUnoccupiedToOccupiedThreshold in OccupancySensing cluster */
 #define EZB_ZCL_OCCUPANCY_SENSING_PHYSICAL_CONTACT_UNOCCUPIED_TO_OCCUPIED_THRESHOLD_MAX_VALUE (0xfe)
 
+/**
+ * @brief Cluster configuration for the OccupancySensing cluster.
+ */
 typedef ezb_zcl_occupancy_sensing_cluster_server_config_t ezb_zcl_occupancy_sensing_cluster_config_t;
 
 /**
@@ -219,3 +230,5 @@ void ezb_zcl_occupancy_sensing_cluster_server_deinit(uint8_t ep_id);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_OCCUPANCY_SENSING_DESC_H */

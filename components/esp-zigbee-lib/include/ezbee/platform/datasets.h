@@ -1,7 +1,12 @@
 /*
- * SPDX-FileCopyrightText: 2024 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2024-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
+ */
+
+/**
+ * @file
+ * @brief This file defines the platform interface for non-volatile storage of datasets.
  */
 
 #pragma once
@@ -34,7 +39,7 @@ enum {
     EZB_DATASETS_KEY_ALARM_LOG          = 0x000C, /*!< ZCL Alarms cluster alarm log. */
     EZB_DATASETS_KEY_IAS_ZONE_INFO      = 0x000D, /*!< IAS ACE zone table (CIE enrolled zones). */
     EZB_DATASETS_KEY_ZCL_ATTR_INFO      = 0x000E, /*!< ZCL Attribute information. */
-    EZB_DATASETS_KEY_ZGP_PROXY_TABLE    = 0x000F, /*!< Green Power proxy table entries. */
+    EZB_DATASETS_KEY_ZGP_PROXY_INFO     = 0x000F, /*!< Green Power proxy table. */
 };
 
 /**

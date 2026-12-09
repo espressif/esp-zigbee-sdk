@@ -1,7 +1,12 @@
 /*
- * SPDX-FileCopyrightText: 2024 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2024-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
+ */
+
+/**
+ * @file
+ * @brief This file defines the core stack API.
  */
 
 #pragma once
@@ -17,16 +22,16 @@
 extern "C" {
 #endif
 
-#define EZB_ZIGBEE_VERSION_2004 0x01U
-#define EZB_ZIGBEE_VERSION_2006 0x02U
+#define EZB_ZIGBEE_VERSION_2004 0x01U   /*!< Zigbee Protocol Version 2004 */
+#define EZB_ZIGBEE_VERSION_2006 0x02U   /*!< Zigbee Protocol Version 2006 */
 
-#define EZB_ZIGBEE_STACK_STD    0x01U
-#define EZB_ZIGBEE_STACK_PRO    0x02U
+#define EZB_ZIGBEE_STACK_STD    0x01U    /*!< Standard Stack Profile */
+#define EZB_ZIGBEE_STACK_PRO    0x02U    /*!< Pro Stack Profile */
 
-#define EZB_ZIGBEE_STACK_SPEC_LEGACY 0U
-#define EZB_ZIGBEE_STACK_SPEC_R21    21U
-#define EZB_ZIGBEE_STACK_SPEC_R22    22U
-#define EZB_ZIGBEE_STACK_SPEC_R23    23U
+#define EZB_ZIGBEE_STACK_SPEC_LEGACY 0U     /*!< Legacy Stack Specification */
+#define EZB_ZIGBEE_STACK_SPEC_R21    21U    /*!< Zigbee Stack Specification R21 */
+#define EZB_ZIGBEE_STACK_SPEC_R22    22U    /*!< Zigbee Stack Specification R22 */
+#define EZB_ZIGBEE_STACK_SPEC_R23    23U    /*!< Zigbee Stack Specification R23 */
 
 #define EZB_ZIGBEE_FREQ_BAND_868MHZ     (1U << 0) /*!< 868-868.6 MHz */
 #define EZB_ZIGBEE_FREQ_BAND_SUB_GHZ_NA (1U << 2) /*!< 902-928 MHz */
@@ -35,7 +40,6 @@ extern "C" {
 
 /**
  * @brief Initialize the ESP-Zigbee core
- * @anchor ezb_core_init
  *
  * @return EZB_ERR_NONE on success, error code otherwise.
  *
@@ -44,7 +48,6 @@ ezb_err_t ezb_core_init(void);
 
 /**
  * @brief Deinitialize the ESP-Zigbee core
- * @anchor ezb_core_deinit
  *
  */
 void ezb_core_deinit(void);
@@ -89,7 +92,6 @@ ezb_err_t ezb_config_memory(const ezb_mem_config_t *mem_cfg);
 
 /**
  * @brief Start the Zigbee device.
- * @anchor ezb_dev_start
  *
  * @param[in] autostart - True: autostart mode,
  *                      - False: no-autostart mode.
@@ -145,7 +147,6 @@ ezb_shortaddr_t ezb_get_short_address(void);
 
 /**
  * @brief Set the extended PAN ID to be used for commissioning.
- * @anchor ezb_set_use_extended_panid
  *
  * @note This is identical to @ref ezb_aps_set_use_extended_panid.
  *
@@ -155,7 +156,6 @@ void ezb_set_use_extended_panid(const ezb_extpanid_t *extpanid);
 
 /**
  * @brief Get the extended PAN ID to be used for commissioning.
- * @anchor ezb_get_use_extended_panid
  *
  * @note This is identical to @ref ezb_aps_get_use_extended_panid.
  *

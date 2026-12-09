@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Color Control cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_COLOR_CONTROL_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_COLOR_CONTROL_H
 
 #include <ezbee/zcl/cluster/color_control_desc.h>
 
@@ -14,7 +22,6 @@ extern "C" {
 
 /**
  * @brief Direction for the MoveToHue command.
- * @anchor ezb_zcl_color_control_move_to_hue_direction_t
  */
 typedef enum {
     EZB_ZCL_COLOR_CONTROL_MOVE_TO_HUE_SHORTEST_DISTANCE, /*!< Move to hue with shortest distance */
@@ -34,7 +41,6 @@ typedef enum {
 
 /**
  * @brief Moving mode for continuous color change (up/down or stop).
- * @anchor ezb_zcl_color_control_move_mode_t
  */
 typedef enum {
     EZB_ZCL_COLOR_CONTROL_MOVE_MODE_STOP     = 0x00U, /*!< Stop the movement */
@@ -45,7 +51,6 @@ typedef enum {
 
 /**
  * @brief Enumeration for the step mode color control cluster
- * @anchor ezb_zcl_color_control_step_mode_t
  *
  * Indicates whether to add (up) or subtract (down) the step from the current value.
  */
@@ -186,13 +191,11 @@ typedef struct {
 
 /**
  * @brief Payload for the ZCL Color Control MoveHue command.
- * @anchor ezb_zcl_color_control_move_hue_cmd_payload_t
  */
 typedef ezb_zcl_color_control_move_hs_cmd_payload_t ezb_zcl_color_control_move_hue_cmd_payload_t;
 
 /**
  * @brief Structure for ZCL Color Control MoveHue command request.
- * @anchor ezb_zcl_color_control_move_hue_cmd_t
  */
 typedef ezb_zcl_color_control_move_hs_cmd_t ezb_zcl_color_control_move_hue_cmd_t;
 
@@ -242,19 +245,16 @@ typedef ezb_zcl_color_control_step_hs_cmd_payload_t ezb_zcl_color_control_step_h
 
 /**
  * @brief Structure for the ZCL Color Control StepHue command request.
- * @anchor ezb_zcl_color_control_step_hue_cmd_t
  */
 typedef ezb_zcl_color_control_step_hs_cmd_t ezb_zcl_color_control_step_hue_cmd_t;
 
 /**
  * @brief Structure for the format of the StepSaturation Command Payload
- * @anchor ezb_zcl_color_control_step_saturation_cmd_payload_t
  */
 typedef ezb_zcl_color_control_step_hs_cmd_payload_t ezb_zcl_color_control_step_saturation_cmd_payload_t;
 
 /**
  * @brief Structure for the ZCL Color Control StepSaturation command request.
- * @anchor ezb_zcl_color_control_step_saturation_cmd_t
  */
 typedef ezb_zcl_color_control_step_hs_cmd_t ezb_zcl_color_control_step_saturation_cmd_t;
 
@@ -299,13 +299,11 @@ typedef struct ezb_zcl_color_control_move_to_saturation_cmd_s {
 
 /**
  * @brief Payload for the ZCL Color Control MoveSaturation command.
- * @anchor ezb_zcl_color_control_move_saturation_cmd_payload_t
  */
 typedef ezb_zcl_color_control_move_hs_cmd_payload_t ezb_zcl_color_control_move_saturation_cmd_payload_t;
 
 /**
  * @brief Structure for ZCL Color Control MoveSaturation command request.
- * @anchor ezb_zcl_color_control_move_saturation_cmd_t
  */
 typedef ezb_zcl_color_control_move_hs_cmd_t ezb_zcl_color_control_move_saturation_cmd_t;
 
@@ -690,3 +688,5 @@ ezb_err_t ezb_zcl_color_control_color_loop_set_cmd_req(const ezb_zcl_color_contr
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_COLOR_CONTROL_H */

@@ -1,7 +1,12 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
+ */
+
+/**
+ * @file
+ * @brief This file defines common types of the core stack.
  */
 
 #pragma once
@@ -21,7 +26,6 @@ extern "C" {
 
 /**
  * @brief Address mode definition.
- * @anchor ezb_addr_mode_e
  */
 enum ezb_addr_mode_e {
     /**
@@ -344,7 +348,18 @@ static inline bool ezb_address_compare(const ezb_address_t *addr1, const ezb_add
                                                  : addr1->u.extended_addr.u64 == addr2->u.extended_addr.u64);
 }
 
+/**
+ * @def EZB_AES_KEY_SIZE
+ *
+ * The size of the AES key in bytes used by the core stack.
+ */
 #define EZB_AES_KEY_SIZE 16
+
+/**
+ * @def EZB_CCM_KEY_SIZE
+ *
+ * The size of the CCM key in bytes used by the core stack.
+ */
 #define EZB_CCM_KEY_SIZE EZB_AES_KEY_SIZE
 
 #ifdef __cplusplus

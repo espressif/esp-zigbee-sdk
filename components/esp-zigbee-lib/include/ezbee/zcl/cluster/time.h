@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Time cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_TIME_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_TIME_H
 
 #include <ezbee/zcl/cluster/time_desc.h>
 
@@ -85,3 +93,5 @@ ezb_err_t ezb_zcl_time_server_synchronize_time(uint8_t                          
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_TIME_H */

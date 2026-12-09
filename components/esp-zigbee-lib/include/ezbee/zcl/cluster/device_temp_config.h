@@ -6,11 +6,16 @@
 
 /**
  * @file device_temp_config.h
- * @brief ZCL Device Temperature Configuration cluster public header file
+ * @brief This file includes the ZCL Device Temperature Configuration cluster API.
  *
  * This file contains all the public definitions for the ZCL Device Temperature Configuration cluster.
  */
 
 #pragma once
 
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_DEVICE_TEMP_CONFIG_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_DEVICE_TEMP_CONFIG_H
+
 #include <ezbee/zcl/cluster/device_temp_config_desc.h>
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_DEVICE_TEMP_CONFIG_H */

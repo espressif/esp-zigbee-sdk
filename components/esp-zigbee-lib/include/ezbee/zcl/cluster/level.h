@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Level Control cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_LEVEL_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_LEVEL_H
 
 #include <ezbee/zcl/cluster/level_desc.h>
 
@@ -24,7 +32,6 @@ typedef enum {
 
 /**
  * @brief Direction for Move commands (continuous level change).
- * @anchor ezb_zcl_level_move_mode_t
  */
 typedef enum {
     EZB_ZCL_LEVEL_FADE_MODE_UP   = 0x00, /*!< Up mode */
@@ -51,7 +58,6 @@ typedef struct ezb_zcl_level_move_to_level_cmd_s {
 
 /**
  * @brief Structure for the ZCL Level MoveToLevelWithOnOff command request.
- * @anchor ezb_zcl_level_move_to_level_with_on_off_cmd_t
  */
 typedef ezb_zcl_level_move_to_level_cmd_t ezb_zcl_level_move_to_level_with_on_off_cmd_t;
 
@@ -75,7 +81,6 @@ typedef struct ezb_zcl_level_move_cmd_s {
 
 /**
  * @brief Structure for the ZCL Level MoveWithOnOff command request.
- * @anchor ezb_zcl_level_move_with_on_off_cmd_t
  */
 typedef ezb_zcl_level_move_cmd_t ezb_zcl_level_move_with_on_off_cmd_t;
 
@@ -100,7 +105,6 @@ typedef struct ezb_zcl_level_step_cmd_s {
 
 /**
  * @brief Structure for the ZCL Level StepWithOnOff command request.
- * @anchor ezb_zcl_level_step_with_on_off_cmd_t
  */
 typedef ezb_zcl_level_step_cmd_t ezb_zcl_level_step_with_on_off_cmd_t;
 
@@ -124,7 +128,6 @@ typedef struct ezb_zcl_level_stop_cmd_s {
 
 /**
  * @brief Structure for the ZCL Level StopWithOnOff command request.
- * @anchor ezb_zcl_level_stop_with_on_off_cmd_t
  */
 typedef ezb_zcl_level_stop_cmd_t ezb_zcl_level_stop_with_on_off_cmd_t;
 
@@ -220,3 +223,5 @@ ezb_err_t ezb_zcl_level_move_to_closest_frequency_cmd_req(const ezb_zcl_level_mo
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_LEVEL_H */

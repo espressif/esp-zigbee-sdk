@@ -12,6 +12,7 @@ APIs of ESP Zigbee Core.
    bdb
    ha
    zcl/index
+   ztp
    zdo
    aps_af
    nwk

@@ -1,14 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
 /**
- * @brief ZCL Metering cluster public header file.
+ * @file
+ * @brief This file includes the ZCL Metering cluster API.
  */
 
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_METERING_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_METERING_H
 
 #include "metering_desc.h"
 
@@ -464,7 +468,6 @@ typedef enum {
 } ezb_zcl_metering_service_disconnect_reasons_t;
 
 /** @brief ZCL Metering interval channel values.
- * @anchor ezb_zcl_metering_interval_channel_t
  */
 typedef enum {
     EZB_ZCL_METERING_CONSUMPTION_DELIVERED          = 0, /*!< Consumption Delivered */
@@ -476,7 +479,6 @@ typedef enum {
 
 /**
  * @brief ZCL Metering status field values.
- * @anchor ezb_zcl_metering_status_field_t
  */
 typedef enum {
     EZB_ZCL_METERING_SUCCESS                                       = 0x00, /*!< Success */
@@ -502,7 +504,6 @@ typedef enum {
 
 /**
  * @brief ZCL Metering sample type enumerations.
- * @anchor ezb_zcl_metering_sample_type_e
  */
 enum ezb_zcl_metering_sample_type_e {
     EZB_ZCL_METERING_SAMPLE_TYPE_CONSUMPTION_DELIVERED          = 0, /*!< Consumption Delivered */
@@ -513,12 +514,10 @@ enum ezb_zcl_metering_sample_type_e {
 };
 /**
  * @brief ZCL Metering sample type.
- * @anchor ezb_zcl_metering_sample_type_t
  */
 typedef uint8_t ezb_zcl_metering_sample_type_t;
 
 /** @brief ZCL Metering snapshot cause bitmap.
- * @anchor ezb_zcl_metering_snapshot_cause_t
  */
 typedef enum {
     EZB_ZCL_METERING_CAUSE_GENERAL                        = 1 << 0,  /*!< General */
@@ -544,7 +543,6 @@ typedef enum {
 
 /**
  * @brief ZCL Metering snapshot payload type.
- * @anchor ezb_zcl_metering_snapshot_payload_type_t
  */
 typedef enum {
     EZB_ZCL_METERING_TOU_DELIVERED_REGISTERS         = 0,   /*!< TOU Information Set DeliveredRegisters */
@@ -575,6 +573,10 @@ struct ezb_zcl_metering_request_fast_poll_mode_payload_s {
     uint8_t period;   /*!< Fast poll update period in seconds. */
     uint8_t duration; /*!< Duration in minutes. */
 } EZB_PACKED_END;
+
+/**
+ * @brief Represents the payload for the ZCL Metering Request Fast Poll Mode command.
+ */
 typedef struct ezb_zcl_metering_request_fast_poll_mode_payload_s ezb_zcl_metering_request_fast_poll_mode_payload_t;
 
 /**
@@ -641,13 +643,11 @@ typedef struct ezb_zcl_metering_tou_info_set_s {
 
 /**
  * @brief ZCL Metering TOU delivered payload.
- * @anchor ezb_zcl_metering_tou_delivered_payload_t
  */
 typedef ezb_zcl_metering_tou_info_set_t ezb_zcl_metering_tou_delivered_payload_t;
 
 /**
  * @brief ZCL Metering TOU received payload.
- * @anchor ezb_zcl_metering_tou_received_payload_t
  */
 typedef ezb_zcl_metering_tou_info_set_t ezb_zcl_metering_tou_received_payload_t;
 
@@ -678,13 +678,11 @@ typedef struct ezb_zcl_metering_block_info_set_s {
 
 /**
  * @brief ZCL Metering block tier delivered payload.
- * @anchor ezb_zcl_metering_block_tier_delivered_payload_t
  */
 typedef ezb_zcl_metering_block_info_set_t ezb_zcl_metering_block_tier_delivered_payload_t;
 
 /**
  * @brief ZCL Metering block tier received payload.
- * @anchor ezb_zcl_metering_block_tier_received_payload_t
  */
 typedef ezb_zcl_metering_block_info_set_t ezb_zcl_metering_block_tier_received_payload_t;
 
@@ -703,13 +701,11 @@ typedef struct ezb_zcl_metering_tou_info_no_billing_set_s {
 
 /**
  * @brief ZCL Metering TOU delivered no billing payload.
- * @anchor ezb_zcl_metering_tou_delivered_no_billing_payload_t
  */
 typedef ezb_zcl_metering_tou_info_no_billing_set_t ezb_zcl_metering_tou_delivered_no_billing_payload_t;
 
 /**
  * @brief ZCL Metering TOU received no billing payload.
- * @anchor ezb_zcl_metering_tou_received_no_billing_payload_t
  */
 typedef ezb_zcl_metering_tou_info_no_billing_set_t ezb_zcl_metering_tou_received_no_billing_payload_t;
 
@@ -732,13 +728,11 @@ typedef struct ezb_zcl_metering_block_info_no_billing_set_s {
 
 /**
  * @brief ZCL Metering block tier delivered no billing payload.
- * @anchor ezb_zcl_metering_block_tier_delivered_no_billing_payload_t
  */
 typedef ezb_zcl_metering_block_info_no_billing_set_t ezb_zcl_metering_block_tier_delivered_no_billing_payload_t;
 
 /**
  * @brief ZCL Metering block tier received no billing payload.
- * @anchor ezb_zcl_metering_block_tier_received_no_billing_payload_t
  */
 typedef ezb_zcl_metering_block_info_no_billing_set_t ezb_zcl_metering_block_tier_received_no_billing_payload_t;
 
@@ -983,3 +977,5 @@ ezb_err_t ezb_zcl_metering_get_sampled_data_cmd_req(const ezb_zcl_metering_get_s
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_METERING_H */

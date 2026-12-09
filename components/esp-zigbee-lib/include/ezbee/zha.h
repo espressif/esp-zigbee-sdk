@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file defines the Zigbee Home Automation (ZHA) API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZHA_H
+#define ESP_ZIGBEE_ZHA_H
 
 #include <ezbee/zcl.h>
 
@@ -16,7 +24,6 @@ extern "C" {
 
 /**
  * @brief Zigbee Home Automation (ZHA) device identifiers.
- * @anchor ezb_zha_device_id_t
  */
 enum {
     /* Standard */
@@ -450,7 +457,6 @@ typedef struct ezb_zha_common_device_config_s {
 
 /**
  * @brief Zigbee Home Automation (ZHA) Custom Gateway device configuration.
- * @anchor ezb_zha_custom_gateway_config_t
  */
 typedef ezb_zha_common_device_config_t ezb_zha_custom_gateway_config_t;
 
@@ -472,7 +478,6 @@ typedef struct ezb_zha_on_off_light_config_s {
 
 /**
  * @brief Zigbee Home Automation (ZHA) On/Off Switch device configuration.
- * @anchor ezb_zha_on_off_switch_config_t
  */
 typedef ezb_zha_common_device_config_t ezb_zha_on_off_switch_config_t;
 
@@ -516,13 +521,11 @@ typedef struct ezb_zha_color_dimmable_light_config_s {
 
 /**
  * @brief Zigbee Home Automation (ZHA) Dimmer Switch device configuration.
- * @anchor ezb_zha_dimmer_switch_config_t
  */
 typedef ezb_zha_common_device_config_t ezb_zha_dimmer_switch_config_t;
 
 /**
  * @brief Zigbee Home Automation (ZHA) Color Dimmer Switch device configuration.
- * @anchor ezb_zha_color_dimmer_switch_config_t
  */
 typedef ezb_zha_common_device_config_t ezb_zha_color_dimmer_switch_config_t;
 
@@ -569,7 +572,6 @@ typedef struct ezb_zha_light_sensor_config_s {
 
 /**
  * @brief Zigbee Home Automation (ZHA) Configuration Tool device configuration.
- * @anchor ezb_zha_configuration_tool_config_t
  */
 typedef ezb_zha_common_device_config_t ezb_zha_configuration_tool_config_t;
 
@@ -607,7 +609,6 @@ typedef struct ezb_zha_shade_config_s {
 
 /**
  * @brief Zigbee Home Automation (ZHA) Shade controller device configuration.
- * @anchor ezb_zha_shade_controller_config_t
  */
 typedef ezb_zha_common_device_config_t ezb_zha_shade_controller_config_t;
 
@@ -630,7 +631,6 @@ typedef struct ezb_zha_window_covering_config_s {
 
 /**
  * @brief Zigbee Home Automation (ZHA) Window Covering controller device configuration.
- * @anchor ezb_zha_window_covering_controller_config_t
  */
 typedef ezb_zha_common_device_config_t ezb_zha_window_covering_controller_config_t;
 
@@ -652,7 +652,6 @@ typedef struct ezb_zha_door_lock_config_s {
 
 /**
  * @brief Zigbee Home Automation (ZHA) Door Lock controller device configuration.
- * @anchor ezb_zha_door_lock_controller_config_t
  */
 typedef ezb_zha_common_device_config_t ezb_zha_door_lock_controller_config_t;
 
@@ -824,3 +823,5 @@ ezb_af_ep_desc_t ezb_zha_create_door_lock_controller(uint8_t ep_id, const ezb_zh
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZHA_H */

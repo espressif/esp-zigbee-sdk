@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Electrical Measurement cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_ELECTRICAL_MEASUREMENT_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_ELECTRICAL_MEASUREMENT_H
 
 #include <ezbee/zcl/cluster/electrical_measurement_desc.h>
 
@@ -28,7 +36,6 @@ typedef enum {
 
 /**
  * @brief Get measurement profile response status.
- * @anchor ezb_zcl_electrical_measurement_status_e
  */
 typedef enum {
     EZB_ZCL_ELECTRICAL_MEASUREMENT_STATUS_SUCCESS             = 0x00, /*!< Success. */
@@ -62,7 +69,7 @@ typedef struct ezb_zcl_electrical_measurement_get_prof_info_rsp_payload_s {
  */
 typedef struct ezb_zcl_electrical_measurement_get_meas_prof_rsp_payload_s {
     uint32_t start_time;                 /*!< Start time. */
-    uint8_t  status;                     /*!< Status of the command, see @ref ezb_zcl_electrical_measurement_status_e. */
+    uint8_t  status;                     /*!< Status of the command, see @ref ezb_zcl_electrical_measurement_status_t. */
     uint8_t  prof_interval_period;       /*!< Profile interval period. */
     uint8_t  num_of_intervals_delivered; /*!< Number of intervals delivered. */
     uint16_t attr_id;                    /*!< Attribute ID. */
@@ -172,3 +179,5 @@ ezb_err_t ezb_zcl_electrical_measurement_get_meas_prof_cmd_req(
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_ELECTRICAL_MEASUREMENT_H */

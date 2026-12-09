@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Groups cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_GROUPS_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_GROUPS_H
 
 #include <ezbee/zcl/cluster/groups_desc.h>
 
@@ -187,3 +195,5 @@ ezb_err_t ezb_zcl_groups_remove_all_groups_cmd_req(const ezb_zcl_groups_remove_a
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_GROUPS_H */

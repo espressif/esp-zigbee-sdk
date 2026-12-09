@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file defines the ZCL core API for actions and commands handling.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CORE_H
+#define ESP_ZIGBEE_ZCL_CORE_H
 
 #include <ezbee/zcl/zcl_common.h>
 
@@ -14,7 +22,6 @@ extern "C" {
 
 /**
  * @brief Enumeration for ZCL Core Action Callback Identifier
- * @anchor ezb_zcl_core_action_callback_id_e
  *
  * This enumeration defines the identifiers for various ZCL core action callbacks, when specific ZCL
  * events are triggered or command request/response are received. The callback registered by
@@ -513,7 +520,6 @@ enum ezb_zcl_core_action_callback_id_e {
 
 /**
  * @brief The type of the ZCL core action callback identifier.
- * @anchor ezb_zcl_core_action_callback_id_t
  */
 typedef uint32_t ezb_zcl_core_action_callback_id_t;
 
@@ -572,3 +578,5 @@ void ezb_zcl_raw_command_handler_register(ezb_zcl_raw_frame_callback_t cb);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CORE_H */

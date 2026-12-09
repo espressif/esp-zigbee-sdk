@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Binary Output cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_BINARY_OUTPUT_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_BINARY_OUTPUT_H
 
 #include <ezbee/zcl/cluster/binary_output_desc.h>
 
@@ -185,3 +193,5 @@ typedef enum {
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_BINARY_OUTPUT_H */

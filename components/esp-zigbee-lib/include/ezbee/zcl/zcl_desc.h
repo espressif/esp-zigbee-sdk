@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file defines the ZCL data model management APIs.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_DESC_H
+#define ESP_ZIGBEE_ZCL_DESC_H
 
 #include <ezbee/core_types.h>
 
@@ -306,3 +314,5 @@ ezb_zcl_attr_desc_t ezb_zcl_cluster_get_next_attr_desc(const ezb_zcl_cluster_des
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_DESC_H */

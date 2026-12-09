@@ -1,10 +1,18 @@
 /*
- * SPDX-FileCopyrightText: 2025 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2025-2026 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the ZCL Alarms cluster API.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_ALARMS_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_ALARMS_H
 
 #include <ezbee/zcl/cluster/alarms_desc.h>
 
@@ -27,6 +35,9 @@ typedef struct ezb_zcl_alarms_reset_alarm_payload_s {
     uint16_t cluster_id; /*!< Cluster ID. */
 } ezb_zcl_alarms_reset_alarm_payload_t;
 
+/**
+ * @brief Payload for the ZCL Alarms Alarm command.
+ */
 typedef ezb_zcl_alarms_reset_alarm_payload_t ezb_zcl_alarms_alarm_payload_t;
 
 /**
@@ -49,19 +60,16 @@ typedef struct ezb_zcl_alarms_reset_alarm_cmd_s {
 
 /**
  * @brief Structure for the ZCL Alarms ResetAllAlarms command request.
- * @anchor ezb_zcl_alarms_reset_all_alarms_cmd_t
  */
 typedef ezb_zcl_alarms_cmd_with_no_payload_t ezb_zcl_alarms_reset_all_alarms_cmd_t;
 
 /**
  * @brief Structure for the ZCL Alarms GetAlarm command request.
- * @anchor ezb_zcl_alarms_get_alarm_cmd_t
  */
 typedef ezb_zcl_alarms_cmd_with_no_payload_t ezb_zcl_alarms_get_alarm_cmd_t;
 
 /**
  * @brief Structure for the ZCL Alarms ResetAlarmLog command request.
- * @anchor ezb_zcl_alarms_reset_alarm_log_cmd_t
  */
 typedef ezb_zcl_alarms_cmd_with_no_payload_t ezb_zcl_alarms_reset_alarm_log_cmd_t;
 
@@ -172,6 +180,18 @@ ezb_err_t ezb_zcl_alarms_reset_alarm_log_cmd_req(const ezb_zcl_alarms_reset_alar
  */
 ezb_err_t ezb_zcl_alarms_alarm_cmd_req(const ezb_zcl_alarms_alarm_cmd_t *cmd_req);
 
+/**
+ * @brief Add an alarm to the alarm table.
+ *
+ * @param ep_id      The ID of the endpoint where the alarm is added to.
+ * @param alarm_code The alarm code, as defined by the cluster specification.
+ * @param cluster_id The identifier of the cluster that generated the alarm.
+ * @return Error code.
+ */
+ezb_err_t ezb_zcl_alarms_table_add_alarm(uint8_t ep_id, uint8_t alarm_code, uint16_t cluster_id);
+
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_ALARMS_H */

@@ -4,7 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/**
+ * @file
+ * @brief This file includes the definitions and data model API of the ZCL PollControl cluster.
+ */
+
 #pragma once
+
+#ifndef ESP_ZIGBEE_ZCL_CLUSTER_POLL_CONTROL_DESC_H
+#define ESP_ZIGBEE_ZCL_CLUSTER_POLL_CONTROL_DESC_H
 
 #include <ezbee/zcl/zcl_common.h>
 #include <ezbee/zcl/zcl_desc.h>
@@ -102,6 +110,9 @@ typedef enum {
     EZB_ZCL_CMD_POLL_CONTROL_SET_SHORT_POLL_INTERVAL_ID = 0x03U, /*!< SetShortPollInterval command. */
 } ezb_zcl_poll_control_client_cmd_id_t;
 
+/**
+ * @brief Cluster configuration for the PollControl cluster.
+ */
 typedef ezb_zcl_poll_control_cluster_server_config_t ezb_zcl_poll_control_cluster_config_t;
 
 /**
@@ -163,3 +174,5 @@ void ezb_zcl_poll_control_cluster_server_deinit(uint8_t ep_id);
 #ifdef __cplusplus
 } /*  extern "C" */
 #endif
+
+#endif /* ESP_ZIGBEE_ZCL_CLUSTER_POLL_CONTROL_DESC_H */
