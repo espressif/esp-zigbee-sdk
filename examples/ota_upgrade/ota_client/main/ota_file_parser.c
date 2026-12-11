@@ -93,11 +93,9 @@ esp_err_t esp_zb_ota_file_parser_check(esp_zb_ota_file_parser_t *parser)
 
 esp_err_t esp_zb_ota_file_parser_process(esp_zb_ota_file_parser_t *parser)
 {
-    /* Check input validity，No more data to continue parsing */
+    /* Parse finished when no more data to continue parsing */
     if (parser && (parser->in_length == 0 || parser->in == NULL)) {
-        parser->element.length = 0;
-        parser->element.val    = NULL;
-        return ESP_ERR_INVALID_ARG;
+        return ESP_OK;
     }
 
     /* Parse header */
@@ -154,5 +152,5 @@ esp_err_t esp_zb_ota_file_parser_process(esp_zb_ota_file_parser_t *parser)
     }
 
 exit:
-    return parser->in_length ? ESP_ERR_NOT_FINISHED : ESP_OK;
+    return ESP_ERR_NOT_FINISHED;
 }
