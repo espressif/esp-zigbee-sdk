@@ -129,8 +129,7 @@ static void zcl_ota_upgrade_client_progress_handler(ezb_zcl_ota_upgrade_client_p
         ESP_LOGI(TAG, "OTA Receiving Block: file_offset=%ld, block_size=%d", message->in.receiving.file_offset,
                  message->in.receiving.block_size);
         esp_zb_ota_file_parser_setup(s_ota_file_parser, message->in.receiving.block_size, message->in.receiving.block);
-        do {
-            ret = esp_zb_ota_file_parser_process(s_ota_file_parser);
+        while ((ret = esp_zb_ota_file_parser_process(s_ota_file_parser)) == ESP_ERR_NOT_FINISHED) {
             ESP_LOGW(TAG, "In progress: [%ld / %ld]", message->in.receiving.file_offset + message->in.receiving.block_size, s_ota_file_parser->total_image_size);
             if (esp_zb_ota_file_parser_is_element_value(s_ota_file_parser)) {
                 switch (s_ota_file_parser->element.type) {
@@ -151,8 +150,7 @@ static void zcl_ota_upgrade_client_progress_handler(ezb_zcl_ota_upgrade_client_p
                     break;
                 }
             }
-        } while (ret == ESP_ERR_NOT_FINISHED);
-        ret = ESP_OK;
+        }
         break;
     case EZB_ZCL_OTA_UPGRADE_PROGRESS_CHECK:
         ESP_LOGI(TAG, "OTA Check: manuf_code=0x%04x, image_type=0x%04x, file_version=0x%08lx", message->in.check.manuf_code,

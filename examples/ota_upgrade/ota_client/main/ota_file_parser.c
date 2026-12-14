@@ -93,11 +93,9 @@ esp_err_t esp_zb_ota_file_parser_check(esp_zb_ota_file_parser_t *parser)
 
 esp_err_t esp_zb_ota_file_parser_process(esp_zb_ota_file_parser_t *parser)
 {
-    /* Check input validity，No more data to continue parsing */
+    /* Parse finished when no more data to continue parsing */
     if (parser && (parser->in_length == 0 || parser->in == NULL)) {
-        parser->element.length = 0;
-        parser->element.val    = NULL;
-        return ESP_ERR_INVALID_ARG;
+        return ESP_OK;
     }
 
     /* Parse header */
@@ -112,10 +110,19 @@ esp_err_t esp_zb_ota_file_parser_process(esp_zb_ota_file_parser_t *parser)
 
     /* Parse optional */
     if (parser->header.mandatory.hdr_length > parser->total_offset) {
-        written = ota_file_stream_format((uint8_t *)&parser->header.optional, parser->offset,
-                                         parser->header.mandatory.hdr_length - sizeof(parser->header.mandatory), parser->in,
-                                         parser->in_length);
+        if (parser->header.mandatory.hdr_length < sizeof(parser->header.mandatory)) {
+            return ESP_ERR_INVALID_SIZE;
+        }
+        if (parser->offset < sizeof(parser->header.optional)) {
+            uint16_t dst_size = MIN(sizeof(parser->header.optional), parser->header.mandatory.hdr_length - sizeof(parser->header.mandatory));
+            written = ota_file_stream_format((uint8_t *)&parser->header.optional, parser->offset, dst_size, parser->in, parser->in_length);
+        } else {
+            /* Ignore unknown optional */
+            uint16_t ukn_size = parser->header.mandatory.hdr_length - parser->total_offset;
+            written = MIN(ukn_size, parser->in_length);
+        }
         ota_file_parser_refresh(parser, written);
+
         if (parser->total_offset >= parser->header.mandatory.hdr_length) {
             parser->offset = 0;
             parser->header.optional =
@@ -145,5 +152,5 @@ esp_err_t esp_zb_ota_file_parser_process(esp_zb_ota_file_parser_t *parser)
     }
 
 exit:
-    return parser->in_length ? ESP_ERR_NOT_FINISHED : ESP_OK;
+    return ESP_ERR_NOT_FINISHED;
 }
