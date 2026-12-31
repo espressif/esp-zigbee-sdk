@@ -14,6 +14,6 @@
 void app_main(void)
 {
     ESP_ERROR_CHECK(nvs_flash_init());
-    ESP_ERROR_CHECK(esp_ncp_init(NCP_HOST_CONNECTION_MODE_UART));
+    ESP_ERROR_CHECK(esp_ncp_init(CONFIG_NCP_BUS_MODE));
     ESP_ERROR_CHECK(esp_ncp_start());
 }
