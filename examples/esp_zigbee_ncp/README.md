@@ -24,6 +24,8 @@ ESP32 pin     | ESP32-H2 pin
 
 Before project configuration and build, make sure to set the correct chip target using `idf.py set-target TARGET` command.
 
+For USB configuration: `idf.py -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.ncp_usb" set-target TARGET`
+
 ## Erase the NVRAM 
 
 Before flash it to the board, it is recommended to erase NVRAM if user doesn't want to keep the previous examples or other projects stored info 
